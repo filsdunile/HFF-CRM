@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:disabled{cursor:not-allowed}
 input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
+a.btn{text-decoration:none}
 .num{font-variant-numeric:tabular-nums}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:-.01em}
 .ic{flex:none;display:block}
@@ -562,6 +563,7 @@ const ICONS = {
   eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   edit: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
   target: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
+  whatsapp: 'M4 20l1.2-3.9A8.2 8.2 0 1 1 8 18.9L4 20zM9 8.5c0 3.2 3.3 6.5 6.5 6.5l1.3-1.6-2-1-1 1a5 5 0 0 1-2.7-2.7l1-1-1-2L9.5 8.5z',
   coins: 'M9 10.5c3.6 0 6.5-1.3 6.5-3S12.6 4.5 9 4.5 2.5 5.8 2.5 7.5s2.9 3 6.5 3zM2.5 7.5v4.5c0 1.7 2.9 3 6.5 3M2.5 12v4.5c0 1.7 2.9 3 6.5 3M21.5 12c0 1.7-2.9 3-6.5 3s-6.5-1.3-6.5-3 2.9-3 6.5-3 6.5 1.3 6.5 3zM21.5 12v4.5c0 1.7-2.9 3-6.5 3s-6.5-1.3-6.5-3V12'
 };
 const icon = (n, s = 18, sw = 1.6) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n] || ''}"/></svg>`;
@@ -608,12 +610,14 @@ const stagePill = s => `<span class="pill st-${h(String(s).split(' ')[0])}">${h(
 const prioPill = p => `<span class="pill p-${h(p)}">${h(p)}</span>`;
 const deptTag = d => `<span class="dept">${h(d)}</span>`;
 const roleBadge = r => `<span class="role ${r === 'Super Admin' ? 'role-sa' : ''}">${h(r)}</span>`;
+const telHref = p => 'tel:' + String(p || '').replace(/[^\d+]/g, '');
+const waHref = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '250' + d.slice(1); return 'https://wa.me/' + d; };
 const decodeJwt = t => { const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''))); };
 
 /* ==========================================================================
    DEV PREVIEW — in-browser mock of Code.gs (same rules, same responses)
    ========================================================================== */
-const DEV_DB_KEY = 'hff_crm_dev_db_v2';
+const DEV_DB_KEY = 'hff_crm_dev_db_v3';
 const DEV_PEOPLE = {
   'Marketing': 'aline.uwase@hff.example',
   'Sales Representative': 'jeanbosco.habimana@hff.example',
@@ -684,6 +688,8 @@ const DevServer = (() => {
       { logId: uuid(), timestamp: iso(0, -1), actorEmail: 'admin@hff.example', actorRole: 'Super Admin', actionType: 'SECURITY_UPDATED', targetEntity: 'SystemSettings', details: 'CRM initialised; default security, privacy and permission settings seeded' },
       { logId: uuid(), timestamp: iso(0, -1), actorEmail: 'admin@hff.example', actorRole: 'Super Admin', actionType: 'USER_CREATED', targetEntity: 'admin@hff.example', details: 'Bootstrap Super Admin account created by setupSheets()' }
     ];
+    const contacts = { simba: ['Store Manager — Kimihurura', '+250 788 000 101'], sawa: ['Category Buyer', '+250 788 000 102'], bourbon: ['Outlet Manager', '+250 788 000 103'], musanze: ['Distributor Owner', '+250 788 000 104'], rubavu: ['Warehouse Lead', '+250 788 000 105'], school: ['Canteen Bursar', '+250 788 000 106'], kiosk: ['Cluster Coordinator', '+250 788 000 107'], huye: ['Shop Supervisor', '+250 788 000 108'] };
+    Object.entries(contacts).forEach(([k, [n, p]]) => { A[k].contactName = n; A[k].contactPhone = p; });
     return { users, tasks, accounts: Object.values(A), activities, settings, auditLogs };
   }
 
@@ -702,6 +708,7 @@ const DevServer = (() => {
   const otxt = (v, max) => { v = String(v ?? '').trim(); if (v.length > max) throw new ApiErr(400, 'Text is too long'); return v; };
   const odate = v => { v = String(v || '').trim(); if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new ApiErr(400, 'dueDate must be YYYY-MM-DD'); return v; };
   const money = v => { const n = Number(String(v ?? '0').replace(/[,\s]/g, '').replace(/^RWF/i, '')); if (!Number.isInteger(n) || n < 0) throw new ApiErr(400, 'orderValueRwf must be a non-negative whole number of RWF'); return n; };
+  const phone = v => { v = String(v ?? '').trim().replace(/\s+/g, ' '); if (v && !/^\+?[0-9 ()\-]{7,20}$/.test(v)) throw new ApiErr(400, 'Phone must look like +250 788 123 456'); return v; };
   const accId = id => { id = String(id || '').trim(); if (id && !db.accounts.find(a => a.accountId === id)) throw new ApiErr(400, 'Linked account does not exist'); return id; };
   const seeTask = (c, t) => cross(c) || t.department === c.user.department;
   const assignee = (c, email, dept) => {
@@ -785,7 +792,7 @@ const DevServer = (() => {
     createAccount(c, r) {
       need(c, 'view_shared_info', 'createAccount');
       const o = owner(c, r.ownerEmail);
-      const a = { accountId: uuid(), partnerName: txt(r.partnerName, 'partnerName', 120), channel: en(r.channel, ENUMS.channel, 'channel'), location: txt(r.location, 'location', 80), focusBrand: en(r.focusBrand, ENUMS.focusBrand, 'focusBrand'), skuSummary: otxt(r.skuSummary, 500), orderValueRwf: money(r.orderValueRwf), stage: r.stage ? en(r.stage, ENUMS.stage, 'stage') : 'Lead', ownerEmail: o.email, ownerName: o.fullName, updatedAt: now() };
+      const a = { accountId: uuid(), partnerName: txt(r.partnerName, 'partnerName', 120), channel: en(r.channel, ENUMS.channel, 'channel'), location: txt(r.location, 'location', 80), focusBrand: en(r.focusBrand, ENUMS.focusBrand, 'focusBrand'), skuSummary: otxt(r.skuSummary, 500), orderValueRwf: money(r.orderValueRwf), stage: r.stage ? en(r.stage, ENUMS.stage, 'stage') : 'Lead', ownerEmail: o.email, ownerName: o.fullName, updatedAt: now(), contactName: otxt(r.contactName, 80), contactPhone: phone(r.contactPhone) };
       db.accounts.push(a); return { account: a };
     },
     updateAccount(c, r) {
@@ -799,6 +806,8 @@ const DevServer = (() => {
       if (r.skuSummary !== undefined) n.skuSummary = otxt(r.skuSummary, 500);
       if (r.orderValueRwf !== undefined) n.orderValueRwf = money(r.orderValueRwf);
       if (r.stage !== undefined) n.stage = en(r.stage, ENUMS.stage, 'stage');
+      if (r.contactName !== undefined) n.contactName = otxt(r.contactName, 80);
+      if (r.contactPhone !== undefined) n.contactPhone = phone(r.contactPhone);
       if (r.ownerEmail !== undefined) { const o = owner(c, r.ownerEmail); n.ownerEmail = o.email; n.ownerName = o.fullName; }
       Object.assign(a, n, { updatedAt: now() }); return { account: a };
     },
@@ -1320,7 +1329,7 @@ function viewAccounts(el) {
     <div class="card pipeline" id="pipeline"></div>
     <section class="card">
       <div class="toolbar">
-        <label class="search"><span class="sr">Search accounts</span>${icon('search', 16)}<input class="input" data-input="acctQ" placeholder="Search partner, location, SKU, owner" value="${h(S.f.acctQ)}"></label>
+        <label class="search"><span class="sr">Search accounts</span>${icon('search', 16)}<input class="input" data-input="acctQ" placeholder="Search partner, contact, phone, location, SKU" value="${h(S.f.acctQ)}"></label>
         <select class="select" data-change="acctChannel" aria-label="Channel"><option value="">All channels</option>${ENUMS.channel.map(c => `<option ${S.f.acctChannel === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
         <select class="select" data-change="acctBrand" aria-label="Brand"><option value="">All brands</option>${ENUMS.focusBrand.map(c => `<option ${S.f.acctBrand === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
       </div>
@@ -1347,7 +1356,7 @@ function filteredAccounts() {
     (!S.f.acctChannel || a.channel === S.f.acctChannel) &&
     (!S.f.acctStage || a.stage === S.f.acctStage) &&
     (!S.f.acctBrand || a.focusBrand === S.f.acctBrand) &&
-    (!q || [a.partnerName, a.location, a.skuSummary, a.ownerName, a.channel].join(' ').toLowerCase().includes(q))
+    (!q || [a.partnerName, a.location, a.skuSummary, a.ownerName, a.channel, a.contactName, a.contactPhone].join(' ').toLowerCase().includes(q))
   ).sort((a, b) => {
     const x = a[key], y = b[key];
     if (key === 'orderValueRwf') return (Number(x) - Number(y)) * dir;
@@ -1358,13 +1367,14 @@ function filteredAccounts() {
 
 function renderAccountsTable(el) {
   const list = filteredAccounts();
-  const cols = [['partnerName', 'Retail partner', 'sticky-col'], ['channel', 'Channel'], ['location', 'Location'], ['focusBrand', 'Focus brand'], ['skuSummary', 'Key SKUs', '', false], ['orderValueRwf', 'Order value', 'r'], ['stage', 'Stage'], ['ownerName', 'Owner'], ['updatedAt', 'Updated']];
+  const cols = [['partnerName', 'Retail partner', 'sticky-col'], ['contactName', 'Contact'], ['channel', 'Channel'], ['location', 'Location'], ['focusBrand', 'Focus brand'], ['skuSummary', 'Key SKUs', '', false], ['orderValueRwf', 'Order value', 'r'], ['stage', 'Stage'], ['ownerName', 'Owner'], ['updatedAt', 'Updated']];
   const { key, dir } = S.f.acctSort;
   if (!list.length) { el.innerHTML = `<div class="empty">${icon('store', 28)}<b>No accounts match</b>Adjust filters or add a new retail partner.</div>`; return; }
   el.innerHTML = `<table>
     <thead><tr>${cols.map(([k, l, cls = '', sortable = true]) => `<th class="${cls} ${sortable ? 'sortable' : ''} ${key === k ? 'sorted' : ''}" ${sortable ? `data-act="acct-sort" data-k="${k}"` : ''}>${l}${sortable ? `<span class="sort-ic">${icon(key === k ? (dir > 0 ? 'chevU' : 'chevD') : 'sort', 12)}</span>` : ''}</th>`).join('')}</tr></thead>
     <tbody>${list.map(a => `<tr data-act="open-account" data-id="${h(a.accountId)}">
       <td class="sticky-col"><div class="cell-main">${h(a.partnerName)}</div></td>
+      <td>${a.contactName || a.contactPhone ? `<div style="white-space:nowrap;font-weight:550">${h(a.contactName || '—')}</div>${a.contactPhone ? `<a class="cell-sub num" style="display:inline-block;text-decoration:none" href="${h(telHref(a.contactPhone))}" data-stop>${h(a.contactPhone)}</a>` : ''}` : '<span class="muted">—</span>'}</td>
       <td><span class="cell-sub" style="margin:0;color:var(--body)">${h(a.channel)}</span></td>
       <td><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--body)">${icon('pin', 14)}${h(a.location)}</span></td>
       <td>${brandBadge(a.focusBrand)}</td>
@@ -1378,7 +1388,7 @@ function renderAccountsTable(el) {
 
 function exportAccountsCsv() {
   const rows = filteredAccounts();
-  const cols = ['partnerName', 'channel', 'location', 'focusBrand', 'skuSummary', 'orderValueRwf', 'stage', 'ownerName', 'ownerEmail', 'updatedAt'];
+  const cols = ['partnerName', 'contactName', 'contactPhone', 'channel', 'location', 'focusBrand', 'skuSummary', 'orderValueRwf', 'stage', 'ownerName', 'ownerEmail', 'updatedAt'];
   const esc = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const csv = [cols.join(','), ...rows.map(r => cols.map(c => esc(r[c])).join(','))].join('\n');
   const a = document.createElement('a');
@@ -1638,6 +1648,10 @@ function drawerAccount({ id }) {
       ${stagePill(a.stage)}
     </div>
     <div class="seg" style="width:100%;overflow-x:auto">${ENUMS.stage.map(s => `<button style="flex:1;padding:0 8px" class="${a.stage === s ? 'on' : ''}" data-act="acct-set-stage" data-id="${h(a.accountId)}" data-v="${s}" data-busy>${s.replace(' Order', '')}</button>`).join('')}</div>
+    ${a.contactName || a.contactPhone ? `<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:140px"><div class="sec-t" style="margin-bottom:4px">Client contact</div><div style="font-weight:650">${h(a.contactName || '—')}</div>${a.contactPhone ? `<div class="hint num">${h(a.contactPhone)}</div>` : ''}</div>
+      ${a.contactPhone ? `<a class="btn btn-sm" href="${h(telHref(a.contactPhone))}">${icon('phone', 15)} Call</a><a class="btn btn-sm" href="${h(waHref(a.contactPhone))}" target="_blank" rel="noopener">${icon('whatsapp', 15)} WhatsApp</a>` : ''}
+    </div>` : `<div class="notice">${icon('phone', 16)}<div>No client contact yet. Use <b>Edit account</b> to add a name and phone number.</div></div>`}
     <dl class="kv">
       <dt>Owner</dt><dd style="display:flex;align-items:center;gap:8px">${avatar(a.ownerName)}${h(a.ownerName)}</dd>
       <dt>Channel</dt><dd>${h(a.channel)}</dd>
@@ -1677,6 +1691,10 @@ function drawerAccountForm({ id }) {
   return `${drHead(a ? 'Edit account' : 'New retail account', a ? h(a.partnerName) : 'Add a retail partner', 'Shared with every team')}
   <form class="dr-body" id="acctForm" data-form="account" data-id="${h(id || '')}" autocomplete="off">
     <div class="field"><label for="af-name">Partner name</label><input class="input" id="af-name" name="partnerName" required maxlength="120" value="${h(a?.partnerName || '')}" placeholder="e.g. Simba Supermarket Kimihurura"></div>
+    <div class="grid2">
+      <div class="field"><label for="af-cn">Client contact name</label><input class="input" id="af-cn" name="contactName" maxlength="80" value="${h(a?.contactName || '')}" placeholder="e.g. Jean Mugabo, Store Manager"></div>
+      <div class="field"><label for="af-cp">Phone number</label><input class="input num" id="af-cp" name="contactPhone" type="tel" inputmode="tel" maxlength="20" value="${h(a?.contactPhone || '')}" placeholder="+250 788 123 456"></div>
+    </div>
     <div class="grid2">
       <div class="field"><label for="af-ch">Channel</label><select class="select" id="af-ch" name="channel">${ENUMS.channel.map(c => `<option ${a?.channel === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
       <div class="field"><label for="af-loc">Location</label><input class="input" id="af-loc" name="location" required maxlength="80" value="${h(a?.location || '')}" placeholder="Kigali - Gasabo" list="locs"><datalist id="locs">${['Kigali - Gasabo', 'Kigali - Kicukiro', 'Kigali - Nyarugenge', 'Musanze', 'Rubavu', 'Huye', 'Muhanga', 'Rusizi', 'Nyagatare', 'Rwamagana'].map(l => `<option value="${l}">`).join('')}</datalist></div>
@@ -1803,7 +1821,7 @@ async function submitTaskForm(form) {
 
 async function submitAccountForm(form) {
   const fd = new FormData(form); const id = form.dataset.id;
-  const payload = { partnerName: fd.get('partnerName'), channel: fd.get('channel'), location: fd.get('location'), focusBrand: fd.get('focusBrand'), stage: fd.get('stage'), orderValueRwf: parseRwf(fd.get('orderValueRwf')), ownerEmail: fd.get('ownerEmail'), skuSummary: [...(S.form.skus || [])].join(', ') };
+  const payload = { partnerName: fd.get('partnerName'), channel: fd.get('channel'), location: fd.get('location'), focusBrand: fd.get('focusBrand'), stage: fd.get('stage'), orderValueRwf: parseRwf(fd.get('orderValueRwf')), ownerEmail: fd.get('ownerEmail'), contactName: fd.get('contactName'), contactPhone: fd.get('contactPhone'), skuSummary: [...(S.form.skus || [])].join(', ') };
   if (id) payload.accountId = id;
   const res = await mutate(id ? 'updateAccount' : 'createAccount', payload, id ? 'Account updated' : 'Retail account created');
   if (!res) return;
@@ -1897,6 +1915,7 @@ async function saveSetting(key, value) {
 }
 
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-stop]')) return;
   const el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
   const fn = ACTIONS[el.dataset.act]; if (!fn) return;
