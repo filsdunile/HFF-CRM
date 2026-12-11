@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8FAFC">
+<title>HFF CRM · Hollanda FairFoods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   HFF CRM — Design tokens (Hollanda FairFoods Identity Manual)
+   ========================================================================== */
+:root{
+  --canvas:#F8FAFC; --surface:#FFFFFF; --line:#E2E8F0; --subtle:#F1F5F9;
+  --ink:#0F172A; --body:#475569; --muted:#64748B; --faint:#94A3B8;
+  --red:#E62325; --red-dk:#C51B1D; --red-tint:#FDEDED;
+  --gold:#FFDD00; --gold-ring:rgba(255,221,0,.42);
+  --amber:#F39200; --amber-ink:#A85F00; --amber-tint:#FFF6E8; --amber-line:#F7D59E;
+  --leaf:#6C9A16; --leaf-tint:#EEF5E1;
+  --wz-red:#E52421; --wz-tan:#F5821F; --wz-gold:#FFCB05;
+  --wh-orange:#FF7321; --wh-cream:#F7DD93; --wh-cocoa:#4B2620;
+  --ts-gold:#F7C600; --ts-leaf:#6C9A16; --ts-char:#231F20;
+  --r-sm:8px; --r:10px; --r-lg:14px;
+  --sh-1:0 1px 2px rgba(15,23,42,.04);
+  --sh-2:0 1px 3px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.10);
+  --sh-3:-16px 0 48px -8px rgba(15,23,42,.18);
+  --rail:260px;
+  --font:'Instrument Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);font-size:14px;line-height:1.45;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{cursor:not-allowed}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:-.01em}
+.ic{flex:none;display:block}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* ---------- Buttons & controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13.5px;color:var(--ink);white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover:not(:disabled){background:var(--subtle)}
+.btn:disabled{opacity:.5}
+.btn-primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 1px 2px rgba(230,35,37,.25)}
+.btn-primary:hover:not(:disabled){background:var(--red-dk);border-color:var(--red-dk)}
+.btn-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-dark:hover:not(:disabled){background:#1E293B}
+.btn-quiet{border-color:transparent;background:transparent;color:var(--body)}
+.btn-quiet:hover:not(:disabled){background:var(--subtle);color:var(--ink)}
+.btn-sm{height:32px;padding:0 10px;font-size:13px;border-radius:var(--r-sm)}
+.icon-btn{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:var(--r);color:var(--body);transition:background .15s,color .15s}
+.icon-btn:hover{background:var(--subtle);color:var(--ink)}
+.input,.select,.textarea{width:100%;height:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0 12px;transition:border-color .15s,box-shadow .15s;outline:none}
+.textarea{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-height:1.5}
+.select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.input:focus,.select:focus,.textarea:focus{border-color:#E8C600;box-shadow:0 0 0 3px var(--gold-ring)}
+.input:disabled,.select:disabled,.textarea:disabled{background:var(--subtle);color:var(--muted)}
+.search{position:relative;flex:1;min-width:160px}
+.search .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search .input{padding-left:36px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.label{font-size:12px;font-weight:600;color:var(--body);letter-spacing:.01em}
+.hint{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:inline-flex;background:var(--subtle);padding:3px;border-radius:10px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{height:30px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1),0 0 0 1px var(--line)}
+.seg button .ct{margin-left:6px;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.switch{position:relative;width:40px;height:24px;border-radius:99px;background:#CBD5E1;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform .2s}
+.switch.on{background:var(--ink)}
+.switch.on::after{transform:translateX(16px)}
+.switch:disabled{opacity:.45}
+.check{width:18px;height:18px;border-radius:5px;border:1.5px solid #CBD5E1;display:grid;place-items:center;background:#fff;flex:none;color:#fff;transition:all .15s}
+.check.on{background:var(--ink);border-color:var(--ink)}
+
+/* ---------- Pills, badges, tags ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap;line-height:1}
+.p-High{background:var(--red-tint);color:#B4181A}
+.p-Medium{background:var(--amber-tint);color:var(--amber-ink)}
+.p-Low{background:var(--subtle);color:var(--body)}
+.dept{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-tint);border:1px solid var(--amber-line);white-space:nowrap}
+.st-Lead{background:var(--subtle);color:var(--body)}
+.st-Sampling{background:#FFFAD6;color:#8A6D00}
+.st-Negotiation{background:var(--amber-tint);color:var(--amber-ink)}
+.st-Active{background:var(--red-tint);color:#B4181A}
+.st-Delivered{background:var(--leaf-tint);color:#4D6F0E}
+.role{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--body);background:var(--surface);white-space:nowrap}
+.role-sa{border-color:#0F172A;color:#0F172A}
+.bdot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.brand{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--body);white-space:nowrap}
+.avatar{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.02em;flex:none;border:1px solid rgba(15,23,42,.06)}
+.avatar.lg{width:40px;height:40px;font-size:14px}
+.due{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.due.soon{color:var(--amber-ink)}
+.due.late{color:#B4181A}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 3px var(--leaf-tint)}
+
+/* ---------- Shell ---------- */
+.app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100vh;transition:grid-template-columns .22s ease}
+.app.collapsed{--rail:76px}
+.rail{position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:40;overflow:hidden}
+.rail-head{height:64px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);flex:none}
+.wordmark{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.wordmark b{font-size:15px;letter-spacing:-.01em}
+.wordmark span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.nav{padding:16px 12px;display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:14px 12px 8px}
+.nav-item{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:9px;color:var(--body);font-weight:550;width:100%;text-align:left;white-space:nowrap;transition:background .15s,color .15s}
+.nav-item:hover{background:var(--subtle);color:var(--ink)}
+.nav-item.on{background:var(--subtle);color:var(--ink);font-weight:650}
+.nav-item.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
+.nav-item.on .ic{color:var(--red)}
+.nav-item .badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail-foot{border-top:1px solid var(--line);padding:12px;flex:none}
+.me{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;width:100%;text-align:left}
+.me:hover{background:var(--subtle)}
+.me-text{min-width:0;flex:1}
+.me-text b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-text span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collapsed .wordmark,.collapsed .nav-label,.collapsed .nav-item span,.collapsed .nav-item .badge,.collapsed .me-text,.collapsed .rail-foot .foot-actions{display:none}
+.collapsed .rail-head{padding:0;justify-content:center}
+.collapsed .nav-item{justify-content:center;padding:0}
+.collapsed .me{justify-content:center}
+.foot-actions{display:flex;gap:6px;margin-top:8px}
+.foot-actions .btn{flex:1}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;display:flex;align-items:center;gap:10px;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(248,250,252,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);position:sticky;top:0;z-index:30}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);min-width:0}
+.crumbs b{color:var(--ink);font-weight:650;white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.sync{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap;margin-right:4px}
+.preview-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;border:1px dashed #E8C600;background:#FFFCE6;color:#7A6200;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.only-mobile{display:none}
+.content{padding:26px 28px 56px;width:100%;max-width:1680px}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-h h1{font-size:24px;font-weight:650;letter-spacing:-.022em;line-height:1.15}
+.page-h p{color:var(--muted);margin-top:4px}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.32);opacity:0;pointer-events:none;transition:opacity .22s;z-index:55}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ---------- Cards & KPI ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{padding:16px 18px;position:relative;overflow:hidden}
+.kpi-l{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.kpi-v{font-size:26px;font-weight:650;letter-spacing:-.025em;margin-top:10px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi-v small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;margin-right:4px}
+.kpi-s{font-size:12px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px}
+.kpi-s .warn{color:#B4181A;font-weight:600}
+.kpi.accent::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,var(--red),var(--amber) 55%,var(--gold))}
+
+/* ---------- Workspace split ---------- */
+.split{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:18px;align-items:start}
+.panel-h{display:flex;align-items:center;gap:10px;padding:16px 18px 14px}
+.panel-h h2{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.panel-h .ct{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.panel-tools{display:flex;gap:10px;padding:0 18px 14px;flex-wrap:wrap;align-items:center}
+.panel-tools .seg{flex:none}
+.divider{height:1px;background:var(--line)}
+.batch{display:flex;align-items:center;gap:8px;padding:10px 14px;margin:0 12px 10px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;flex-wrap:wrap;animation:rise .18s ease}
+.batch b{font-variant-numeric:tabular-nums}
+.batch .btn{height:30px;font-size:12.5px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.batch .btn:hover{background:rgba(255,255,255,.16)}
+.batch .sp{flex:1}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Task rows */
+.tasks{padding:0 8px 8px}
+.task{display:grid;grid-template-columns:22px 26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-radius:10px;cursor:pointer;transition:background .12s}
+.task+.task{box-shadow:0 -1px 0 var(--subtle)}
+.task:hover{background:#F8FAFC}
+.task.sel{background:#FFFDF0}
+.task.done .t-title{color:var(--muted);text-decoration:line-through;text-decoration-color:#CBD5E1}
+.t-main{min-width:0}
+.t-title{font-weight:600;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.t-sub{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.t-sub .sep{width:3px;height:3px;border-radius:50%;background:#CBD5E1}
+.t-meta{display:flex;align-items:center;gap:12px}
+.stat{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.6px solid #CBD5E1;color:#fff;transition:all .15s;flex:none}
+.stat:hover:not(:disabled){border-color:var(--ink)}
+.stat.s-progress{border-color:var(--amber);background:conic-gradient(var(--amber) 0 50%,#fff 50% 100%)}
+.stat.s-done{border-color:var(--leaf);background:var(--leaf)}
+.stat:disabled{opacity:.6}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty .ic{margin:0 auto 10px;color:var(--faint)}
+.empty b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+
+/* Activity stream */
+.logger{margin:0 18px 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#FFFFFF,#FCFDFE)}
+.logger:focus-within{border-color:#EED24A;box-shadow:0 0 0 3px rgba(255,221,0,.18)}
+.logger .row{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.types{display:flex;gap:6px;margin:10px 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.types::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--body);background:#fff;white-space:nowrap;transition:all .15s}
+.chip:hover{border-color:#CBD5E1;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.logger .textarea{min-height:64px;border-color:transparent;background:var(--subtle)}
+.logger .textarea:focus{background:#fff;border-color:#E8C600}
+.logger-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.stream{padding:0 18px 10px}
+.act{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--subtle)}
+.act:first-child{border-top:0}
+.act .ic{color:var(--muted);margin-top:1px}
+.act-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.act-h b{font-weight:650;font-size:13px}
+.act-h .time{margin-left:auto;color:var(--faint);font-size:12px;white-space:nowrap}
+.act-acc{font-size:13px;font-weight:600;margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.act-acc button{font-weight:600;text-align:left}
+.act-acc button:hover{color:var(--red)}
+.act p{color:var(--body);margin-top:3px;font-size:13.5px;line-height:1.5}
+.act-type{font-size:12px;color:var(--muted);font-weight:500}
+.stream-filter{display:flex;gap:6px;padding:0 18px 12px;overflow-x:auto;scrollbar-width:none}
+
+/* ---------- Tables ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.toolbar .select{width:auto;min-width:150px}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 var(--r-lg) var(--r-lg)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+th{position:sticky;top:0;z-index:2;background:var(--subtle);color:var(--muted);font-weight:600;font-size:12px;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;user-select:none}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--ink)}
+th .sort-ic{display:inline-block;vertical-align:-2px;margin-left:4px;opacity:.35}
+th.sorted .sort-ic{opacity:1;color:var(--ink)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle;background:var(--surface)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#FAFBFD}
+tbody tr:last-child td{border-bottom:0}
+.sticky-col{position:sticky;left:0;z-index:1}
+th.sticky-col{z-index:3}
+.sticky-col::after{content:"";position:absolute;top:0;right:-1px;bottom:0;width:1px;background:var(--line)}
+td.r,th.r{text-align:right}
+.cell-main{font-weight:600;color:var(--ink);white-space:nowrap}
+.cell-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.trunc{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--body)}
+
+/* Pipeline bar */
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-bottom:18px;overflow:hidden}
+.pipe{padding:14px 16px;border-left:1px solid var(--line);text-align:left;transition:background .15s;position:relative}
+.pipe:first-child{border-left:0}
+.pipe:hover{background:#FAFBFD}
+.pipe.on{background:#FFFDF0}
+.pipe.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold)}
+.pipe-l{font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+.pipe-v{font-size:16px;font-weight:650;margin-top:6px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pipe-c{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ---------- Catalog ---------- */
+.brand-sec{margin-bottom:26px}
+.brand-h{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.brand-name{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand-tag{color:var(--muted);font-size:13px}
+.swatches{display:flex;gap:4px;margin-left:auto}
+.swatches i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(15,23,42,.08)}
+.sku-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sku{padding:0;overflow:hidden;text-align:left;transition:box-shadow .15s,transform .15s;cursor:pointer;display:flex;flex-direction:column}
+.sku:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
+.sku-strip{height:4px;display:flex}
+.sku-strip i{flex:1}
+.sku-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.sku-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sku-flavor{font-weight:650;font-size:14.5px}
+.sku-size{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:8px}
+.sku-size small{font-size:12px;color:var(--muted);font-weight:600;margin-left:3px}
+.sku-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--subtle);font-size:12px;color:var(--muted)}
+
+/* ---------- Settings / console ---------- */
+.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.console .span{grid-column:1/-1}
+.matrix td:first-child{white-space:nowrap;font-weight:550;color:var(--ink)}
+.set-group{padding:6px 18px 10px}
+.set-group h3{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:14px 0 4px}
+.set-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--subtle)}
+.set-row:first-of-type{border-top:0}
+.set-text{flex:1;min-width:0}
+.set-text b{display:block;font-weight:600;font-size:13.5px}
+.set-text span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.set-ctl{display:flex;gap:8px;align-items:center}
+.set-ctl .input{width:190px;height:34px}
+.matrix td,.matrix th{padding:9px 12px;font-size:12.5px;text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix tbody tr{cursor:default}
+.yes{color:var(--leaf)}
+.no{color:#CBD5E1}
+.act-UNAUTHORIZED_ATTEMPT{background:var(--red-tint);color:#B4181A}
+.act-ROLE_CHANGED,.act-USER_STATUS_CHANGED{background:var(--amber-tint);color:var(--amber-ink)}
+.act-USER_CREATED,.act-USER_UPDATED{background:var(--leaf-tint);color:#4D6F0E}
+.act-SECURITY_UPDATED,.act-PRIVACY_UPDATED,.act-PERMISSIONS_UPDATED{background:#EEF2F7;color:#334155}
+
+/* ---------- Drawer ---------- */
+.drawer{position:fixed;top:0;right:0;height:100%;width:440px;max-width:100%;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--sh-3);transform:translateX(104%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:80;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-scrim{z-index:75}
+.dr-head{padding:18px 20px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex:none}
+.dr-head .eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.dr-head h2{font-size:18px;font-weight:650;letter-spacing:-.018em;margin-top:4px;line-height:1.25}
+.dr-head .sub{color:var(--muted);font-size:13px;margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dr-body{flex:1;overflow-y:auto;padding:18px 20px 28px;display:flex;flex-direction:column;gap:20px}
+.dr-body>*{flex-shrink:0}
+.dr-foot{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex:none;background:#fff}
+.sec-t{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec-t .ct{color:var(--muted);letter-spacing:0}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 14px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:550;min-width:0;overflow-wrap:anywhere}
+.big-val{font-size:28px;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.big-val small{font-size:14px;color:var(--muted);font-weight:600;margin-right:6px}
+.mini{display:flex;flex-direction:column}
+.mini-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--subtle);width:100%;text-align:left}
+.mini-row:first-child{border-top:0}
+.mini-row .grow{flex:1;min-width:0}
+.mini-row .grow b{display:block;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-row .grow span{display:block;font-size:12px;color:var(--muted)}
+.timeline{position:relative;padding-left:18px}
+.timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl{position:relative;padding:0 0 14px}
+.tl::before{content:"";position:absolute;left:-18px;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.6px solid #CBD5E1}
+.tl.order::before{border-color:var(--red)}
+.tl-h{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.tl-h b{color:var(--ink);font-weight:600}
+.tl p{font-size:13.5px;color:var(--body);margin-top:2px}
+.sku-picker{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow-y:auto;padding:10px;border:1px solid var(--line);border-radius:var(--r)}
+.sku-picker .chip{height:28px;font-size:12px}
+.sku-picker .grp{width:100%;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+.sku-picker .grp:first-child{margin-top:0}
+.notice{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r);background:var(--subtle);color:var(--body);font-size:13px;line-height:1.45}
+.notice .ic{color:var(--muted);margin-top:1px}
+.notice.warn{background:#FFF8EC;color:#7A4A00}
+.notice.warn .ic{color:var(--amber)}
+.perm-list{display:flex;flex-direction:column}
+.perm{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--subtle);font-size:13.5px}
+.perm:first-child{border-top:0}
+.perm code{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+
+/* ---------- Toasts ---------- */
+.toasts{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:120;pointer-events:none}
+.toast{display:flex;gap:10px;align-items:flex-start;min-width:260px;max-width:380px;padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px;box-shadow:0 12px 32px -8px rgba(15,23,42,.4);animation:rise .2s ease;pointer-events:auto}
+.toast.err{background:#fff;color:var(--ink);border:1px solid #F5C2C2}
+.toast.err .ic{color:var(--red)}
+.toast .ic{color:#A3E635;margin-top:1px}
+
+/* ---------- Auth ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--canvas)}
+.auth-brand{position:relative;padding:48px 56px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff;overflow:hidden}
+.auth-brand::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--red)}
+.auth-brand .mark-xl{margin-top:auto}
+.auth-brand h1{font-size:40px;line-height:1.05;letter-spacing:-.035em;font-weight:650;margin-top:auto;padding-top:28px;max-width:520px}
+.auth-brand h1 em{font-style:normal;color:var(--red)}
+.auth-brand p{color:var(--body);font-size:15px;margin-top:14px;max-width:460px;line-height:1.55}
+.portfolio{display:flex;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.portfolio div{display:flex;flex-direction:column;gap:6px}
+.portfolio b{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.portfolio span{font-size:12px;color:var(--muted)}
+.auth-foot{margin-top:auto;padding-top:40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-card{width:100%;max-width:420px}
+.auth-card h2{font-size:22px;font-weight:650;letter-spacing:-.02em}
+.auth-card>p{color:var(--muted);margin-top:6px}
+.gsi-wrap{margin-top:26px;min-height:44px;display:flex;flex-direction:column;gap:10px}
+.auth-err{margin-top:16px}
+.or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:28px 0 14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.role-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;overflow:hidden}
+.role-opt{display:flex;align-items:center;gap:14px;padding:13px 16px;text-align:left;border-top:1px solid var(--subtle);transition:background .15s;min-height:56px}
+.role-opt:first-child{border-top:0}
+.role-opt:hover{background:#FAFBFD}
+.role-opt:hover .go{color:var(--red);transform:translateX(2px)}
+.role-opt .grow{flex:1;min-width:0}
+.role-opt b{display:block;font-weight:650;font-size:14px}
+.role-opt span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.role-opt .go{color:var(--faint);transition:all .15s}
+.deact-link{margin-top:12px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.deact-link:hover{color:var(--ink)}
+.loading-screen{min-height:100vh;display:grid;place-items:center}
+.spinner{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--red);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen .box{display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--muted);font-size:13px}
+
+/* ==========================================================================
+   Responsive — Mobile & tablet (< 1024px)
+   ========================================================================== */
+@media (max-width:1023px){
+  .app,.app.collapsed{grid-template-columns:minmax(0,1fr);--rail:288px}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:288px;height:100%;transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:16px 0 48px -12px rgba(15,23,42,.25);z-index:60}
+  .app.nav-open .rail{transform:none}
+  .collapsed .wordmark,.collapsed .nav-label,.collapsed .nav-item span,.collapsed .nav-item .badge,.collapsed .me-text,.collapsed .rail-foot .foot-actions{display:revert}
+  .collapsed .rail-head{padding:0 18px;justify-content:flex-start}
+  .collapsed .nav-item{justify-content:flex-start;padding:0 12px}
+  .only-desktop{display:none!important}
+  .only-mobile{display:inline-grid}
+  .topbar{padding:0 10px 0 6px;height:58px}
+  .content{padding:18px 14px 40px}
+  .page-h h1{font-size:21px}
+  .page-actions{width:100%}
+  .page-actions .btn{flex:1}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:14px}
+  .kpi-v{font-size:22px}
+  .split,.console{grid-template-columns:minmax(0,1fr)}
+  .nav-item{height:46px}
+  .btn{min-height:44px}
+  .btn-sm{min-height:36px}
+  .icon-btn{width:44px;height:44px}
+  .input,.select{height:44px}
+  .seg button{height:36px}
+  .chip{height:36px;padding:0 13px}
+  .stat{width:26px;height:26px}
+  .task{grid-template-columns:22px 28px minmax(0,1fr);padding:12px 8px;row-gap:8px}
+  .t-meta{grid-column:3;justify-content:flex-start;flex-wrap:wrap;gap:10px}
+  .logger .row{grid-template-columns:1fr}
+  .toolbar .select{flex:1;min-width:130px}
+  .pipeline{grid-template-columns:repeat(5,minmax(130px,1fr));overflow-x:auto}
+  .drawer{width:100%;border-left:0}
+  .grid2{grid-template-columns:1fr}
+  .kv{grid-template-columns:110px minmax(0,1fr)}
+  .toasts{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .toast{max-width:none}
+  .auth{grid-template-columns:1fr}
+  .auth-brand{padding:28px 22px 26px;border-right:0;border-bottom:1px solid var(--line)}
+  .auth-brand h1{font-size:28px;margin-top:20px}
+  .auth-brand p{font-size:14px}
+  .auth-brand .portfolio{margin-top:24px;gap:20px}
+  .auth-brand .auth-foot{display:none}
+  .auth-panel{padding:28px 18px 40px;align-items:flex-start}
+  .set-row{flex-wrap:wrap}
+  .set-ctl{width:100%}
+  .set-ctl .input{flex:1;width:auto}
+  .trunc{max-width:200px}
+}
+@media (max-width:420px){
+  .kpi-v{font-size:19px}
+  .kpi-l{font-size:12px}
+  .crumbs .crumb-root{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   CONFIG — edit before deploying
+   ========================================================================== */
+const CONFIG = {
+  GOOGLE_CLIENT_ID: '700089414668-rj21cfep45ccu1jkdg7edtp4c1483vbd.apps.googleusercontent.com',     // e.g. '1234567890-abc.apps.googleusercontent.com'
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxC6BJeJAZV8JMKJ6Fk85W3pZ1lSNW4OXz-uFTs_SaP8Qbtv_IwPR_fG8hV9U1FVLO8uQ/exec',      // e.g. 'https://script.google.com/macros/s/AKfy.../exec'
+  DEV_PREVIEW_MODE: false,   // true = offline preview of all 5 roles with an in-browser mock backend
+  POLL_SECONDS: 90          // silent background refresh while the tab is visible
+};
+</script>
+
+<script>
+'use strict';
+/* ==========================================================================
+   Domain constants — mirror Code.gs exactly
+   ========================================================================== */
+const ROLES = ['Marketing', 'Sales Representative', 'Manager', 'Finance', 'Super Admin'];
+const ROLE_DEPARTMENT = { 'Marketing': 'Marketing', 'Sales Representative': 'Sales', 'Manager': 'Management', 'Finance': 'Finance', 'Super Admin': 'System' };
+const TASK_DEPARTMENTS = ['Marketing', 'Sales', 'Finance', 'Management'];
+const CROSS_DEPT_ROLES = ['Manager', 'Super Admin'];
+const PERMISSION_LABELS = {
+  view_shared_info: 'View shared information', view_dept_tasks: 'View tasks in own department',
+  create_assign_tasks: 'Create and assign tasks', create_users: 'Create user accounts', edit_users: 'Edit user accounts',
+  toggle_user_status: 'Activate / deactivate users', manage_security: 'Manage account security',
+  manage_privacy: 'Manage privacy settings', manage_permissions: 'Manage system permissions'
+};
+const P = (a, b, c, d, e, f, g, h, i) => ({ view_shared_info: a, view_dept_tasks: b, create_assign_tasks: c, create_users: d, edit_users: e, toggle_user_status: f, manage_security: g, manage_privacy: h, manage_permissions: i });
+const ROLE_POLICIES = {
+  'Marketing':            P(true, true, true,  false, false, false, false, false, false),
+  'Sales Representative': P(true, true, true,  false, false, false, false, false, false),
+  'Manager':              P(true, true, true,  true,  true,  true,  false, false, false),
+  'Finance':              P(true, true, false, false, false, false, false, false, false),
+  'Super Admin':          P(true, true, false, true,  true,  true,  true,  true,  true)
+};
+const ENUMS = {
+  priority: ['High', 'Medium', 'Low'],
+  taskStatus: ['Open', 'In Progress', 'Completed'],
+  channel: ['Modern Trade', 'General Trade / Wholesale', 'HORECA', 'Schools'],
+  focusBrand: ['Winnaz', 'Wheeliez', 'Tsinda', 'All Brands'],
+  stage: ['Lead', 'Sampling', 'Negotiation', 'Active Order', 'Delivered'],
+  activityBrand: ['Winnaz', 'Wheeliez', 'Tsinda', 'Corporate'],
+  activityType: ['Store Visit', 'Stock Check', 'Distributor Call', 'Order Update', 'Customer Care']
+};
+const SETTING_DEFS = {
+  enforce_domain_restriction: { category: 'Security', type: 'boolean', label: 'Restrict sign-in to company domain', help: 'Only Google accounts on the allowed domain can reach the API.' },
+  allowed_domain: { category: 'Security', type: 'domain', label: 'Allowed Google Workspace domain', help: 'Used when domain restriction is on.' },
+  session_timeout_mins: { category: 'Security', type: 'int', min: 5, max: 1440, label: 'Session timeout (minutes)', help: 'Signs users out after this long. Enforced server-side.' },
+  data_export_enabled: { category: 'Privacy', type: 'boolean', label: 'Allow CSV data export', help: 'Shows the export action on Retail Accounts.' },
+  sa_task_assignment_enabled: { category: 'Permissions', type: 'boolean', label: 'Super Admin can create & assign tasks', help: 'Off by default per Matrix v1.0.' },
+  matrix_version: { category: 'Permissions', type: 'text', label: 'Permissions matrix version', help: 'Reference shown to all users.' }
+};
+
+const BRANDS = {
+  Winnaz:   { colors: ['#E52421', '#F5821F', '#FFCB05'], dot: '#E52421', ink: '#C21D1A', line: 'Potato Crisps', tagline: 'The star of every party' },
+  Wheeliez: { colors: ['#FF7321', '#F7DD93', '#4B2620'], dot: '#FF7321', ink: '#4B2620', line: 'Kids Adventure Puffs', tagline: 'Snack. Play outside. Learn.' },
+  Tsinda:   { colors: ['#F7C600', '#6C9A16', '#231F20'], dot: '#6C9A16', ink: '#4D6F0E', line: 'Natural Banana Snacks', tagline: 'For those who like healthy snacking' },
+  Corporate:{ colors: ['#E62325', '#FFDD00', '#F39200'], dot: '#E62325', ink: '#E62325', line: 'Hollanda FairFoods', tagline: '' },
+  'All Brands': { colors: ['#E62325', '#FFDD00', '#F39200'], dot: '#0F172A', ink: '#0F172A', line: 'Full portfolio', tagline: '' }
+};
+
+/* 23-SKU portfolio matrix */
+const SKU_CATALOG = (() => {
+  const out = [];
+  const wz = { 'Salted': 'SLT', 'Salt & Vinegar': 'SVN', 'Paprika': 'PAP', 'Cheese & Onion': 'CHO', 'Pili Pili': 'PIL', 'Chomad': 'CHM' };
+  Object.keys(wz).forEach(f => ['30g', '125g', '225g'].forEach(s => out.push({ brand: 'Winnaz', flavor: f, size: s, code: `WNZ-${wz[f]}-${s.replace('g', '').padStart(3, '0')}`, fmt: s === '30g' ? 'Single serve' : s === '125g' ? 'Sharing bag' : 'Family bag' })));
+  [['Sweet Cheese', 'SCH'], ['Sweet Tomato', 'STM']].forEach(([f, c]) => ['12g', '75g'].forEach(s => out.push({ brand: 'Wheeliez', flavor: f, size: s, code: `WHZ-${c}-${s.replace('g', '').padStart(3, '0')}`, fmt: s === '12g' ? 'Pocket pack' : 'Sharing bag' })));
+  out.push({ brand: 'Tsinda', flavor: 'Natural Banana Crisps', size: '40g', code: 'TSD-NBC-040', fmt: 'Lengthwise cut' });
+  out.forEach(s => s.name = `${s.brand} ${s.flavor} ${s.size}`);
+  return out;
+})();
+
+/* ==========================================================================
+   Line icons (stroke only — no tiles)
+   ========================================================================== */
+const ICONS = {
+  workspace: 'M3.5 3.5h7v9h-7zM13.5 3.5h7v5h-7zM13.5 11.5h7v9h-7zM3.5 15.5h7v5h-7z',
+  store: 'M3.5 9.5 5 4h14l1.5 5.5M3.5 9.5V20h17V9.5M3.5 9.5h17M9.5 20v-5.5h5V20',
+  package: 'M20.5 7.5 12 3 3.5 7.5 12 12l8.5-4.5zM3.5 7.5v9L12 21l8.5-4.5v-9M12 12v9M7.8 5.3l8.4 4.6',
+  users: 'M15.5 20v-1.4a3.6 3.6 0 0 0-3.6-3.6H7.1a3.6 3.6 0 0 0-3.6 3.6V20M9.5 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20.5 20v-1.4a3.6 3.6 0 0 0-2.7-3.5M15 4.6a3.5 3.5 0 0 1 0 6.8',
+  shield: 'M12 3 4.5 6v5.6c0 4.4 3.1 8.3 7.5 9.4 4.4-1.1 7.5-5 7.5-9.4V6L12 3zM9 12l2.2 2.2L15.5 10',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  x: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
+  plus: 'M12 5v14M5 12h14',
+  search: 'M10.8 18a7.2 7.2 0 1 0 0-14.4 7.2 7.2 0 0 0 0 14.4zM20 20l-4.1-4.1',
+  refresh: 'M19.5 10.5A7.7 7.7 0 0 0 5.3 7.8M4.5 4v4.3h4.3M4.5 13.5a7.7 7.7 0 0 0 14.2 2.7M19.5 20v-4.3h-4.3',
+  logout: 'M14.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3.5M9.5 16.5 14 12 9.5 7.5M14 12H3.5',
+  chevL: 'M14.5 18 8.5 12l6-6',
+  chevR: 'M9.5 18l6-6-6-6',
+  chevU: 'M6 14.5l6-6 6 6',
+  chevD: 'M6 9.5l6 6 6-6',
+  sidebar: 'M4 4.5h16v15H4zM9.5 4.5v15',
+  calendar: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4',
+  clock: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 7.5V12l3 2',
+  pin: 'M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z',
+  check: 'M5 12.5l4.3 4.3L19 7.2',
+  phone: 'M8.2 4H5.5a1.5 1.5 0 0 0-1.5 1.6C4.6 13.6 10.4 19.4 18.4 20a1.5 1.5 0 0 0 1.6-1.5v-2.7l-4-1.6-1.9 1.9a10.6 10.6 0 0 1-4.7-4.7l1.9-1.9L8.2 4z',
+  clipboard: 'M9 3.5h6v3H9zM9 5H6v15.5h12V5h-3M9 13l2 2 4-4',
+  truck: 'M2.5 6h11.5v10H2.5zM14 9.5h3.8l3.2 3.3V16H14M7 19a1.7 1.7 0 1 0 0-3.4A1.7 1.7 0 0 0 7 19zM17.5 19a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4z',
+  message: 'M4 5h16v11H9.5L4 20V5zM8 9.5h8M8 12.5h5',
+  download: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
+  lock: 'M6 11h12v9.5H6zM8.5 11V7.8a3.5 3.5 0 0 1 7 0V11',
+  list: 'M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01',
+  alert: 'M12 3.5 21 19.5H3L12 3.5zM12 10v4M12 16.8v.01',
+  sort: 'M8 5v14M4.5 8.5 8 5l3.5 3.5M16 19V5M12.5 15.5 16 19l3.5-3.5',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  pulse: 'M3 12h4l2.5-6.5 5 13L17 12h4',
+  tag: 'M3.5 12.5v-8h8l9 9-8 8-9-9zM7.8 8.3h.01',
+  key: 'M14.5 13.5a5 5 0 1 0-4.6-3.1L3.5 16.8V20.5h3.7v-2.2h2.2v-2.2h2.2l1.1-1.1a5 5 0 0 0 1.8-1.5zM16 8.5h.01',
+  eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4',
+  target: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
+  coins: 'M9 10.5c3.6 0 6.5-1.3 6.5-3S12.6 4.5 9 4.5 2.5 5.8 2.5 7.5s2.9 3 6.5 3zM2.5 7.5v4.5c0 1.7 2.9 3 6.5 3M2.5 12v4.5c0 1.7 2.9 3 6.5 3M21.5 12c0 1.7-2.9 3-6.5 3s-6.5-1.3-6.5-3 2.9-3 6.5-3 6.5 1.3 6.5 3zM21.5 12v4.5c0 1.7-2.9 3-6.5 3s-6.5-1.3-6.5-3V12'
+};
+const icon = (n, s = 18, sw = 1.6) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n] || ''}"/></svg>`;
+const ACT_ICON = { 'Store Visit': 'store', 'Stock Check': 'clipboard', 'Distributor Call': 'phone', 'Order Update': 'truck', 'Customer Care': 'message' };
+
+const hMark = (s = 34) => `<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-label="Hollanda FairFoods" role="img" style="flex:none">
+  <path fill="#E62325" d="M5 6h15v3.2h-3.6v12.4h15.2V9.2H28V6h15v3.2h-3.6v29.6H43V42H28v-3.2h3.6V25H16.4v13.8H20V42H5v-3.2h3.6V9.2H5z"/>
+  <path fill="#FFDD00" d="M28.5 41.5c1.6-8.6 8.8-14.8 17.2-14.3 1.6 7.3-3.2 15.4-11.4 16.6-2.6.4-4.6-.4-5.8-2.3z"/>
+  <path fill="#F39200" d="M28.5 41.5c2.8-4.8 7.3-8 12.4-8.9-2.5 4.3-6.6 7.9-12.4 8.9z"/>
+</svg>`;
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rwf = n => 'RWF ' + Math.round(Number(n) || 0).toLocaleString('en-US');
+const parseRwf = s => Number(String(s ?? '').replace(/[^\d]/g, '') || 0);
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+const KIGALI_TZ = 'Africa/Kigali';
+const todayISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: KIGALI_TZ }).format(new Date());
+const addDaysISO = d => new Intl.DateTimeFormat('en-CA', { timeZone: KIGALI_TZ }).format(new Date(Date.now() + d * 864e5));
+const daysUntil = iso => iso ? Math.round((new Date(iso + 'T00:00:00Z') - new Date(todayISO() + 'T00:00:00Z')) / 864e5) : null;
+const fmtDate = iso => iso ? new Date(iso + (iso.length === 10 ? 'T12:00:00Z' : '')).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: KIGALI_TZ }) : '—';
+const fmtDateTime = iso => iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: KIGALI_TZ }) : '—';
+const timeAgo = iso => {
+  const s = Math.max(0, (Date.now() - new Date(iso)) / 1000);
+  if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago'; if (s < 604800) return Math.floor(s / 86400) + 'd ago';
+  return fmtDate(iso);
+};
+const initials = n => String(n || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const AV_TINTS = [['#FDEDED', '#B4181A'], ['#FFF6E8', '#A85F00'], ['#EEF5E1', '#4D6F0E'], ['#EEF2F7', '#334155'], ['#FFFAD6', '#7A6200'], ['#F3EEEC', '#4B2620']];
+const avatar = (name, cls = '') => { let x = 0; for (const c of String(name)) x = (x * 31 + c.charCodeAt(0)) >>> 0; const [bg, fg] = AV_TINTS[x % AV_TINTS.length]; return `<span class="avatar ${cls}" style="background:${bg};color:${fg}" title="${h(name)}">${h(initials(name))}</span>`; };
+const store = {
+  get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) { /* noop */ } }
+};
+const greeting = () => { const hr = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: KIGALI_TZ }).format(new Date())); return hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'; };
+const brandBadge = b => `<span class="brand"><span class="bdot" style="background:${(BRANDS[b] || BRANDS.Corporate).dot}"></span>${h(b)}</span>`;
+const stagePill = s => `<span class="pill st-${h(String(s).split(' ')[0])}">${h(s)}</span>`;
+const prioPill = p => `<span class="pill p-${h(p)}">${h(p)}</span>`;
+const deptTag = d => `<span class="dept">${h(d)}</span>`;
+const roleBadge = r => `<span class="role ${r === 'Super Admin' ? 'role-sa' : ''}">${h(r)}</span>`;
+const decodeJwt = t => { const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''))); };
+
+/* ==========================================================================
+   DEV PREVIEW — in-browser mock of Code.gs (same rules, same responses)
+   ========================================================================== */
+const DEV_DB_KEY = 'hff_crm_dev_db_v2';
+const DEV_PEOPLE = {
+  'Marketing': 'aline.uwase@hff.example',
+  'Sales Representative': 'jeanbosco.habimana@hff.example',
+  'Manager': 'claudine.mukamana@hff.example',
+  'Finance': 'eric.nshimiyimana@hff.example',
+  'Super Admin': 'admin@hff.example',
+  'Deactivated': 'samuel.niyonzima@hff.example'
+};
+
+const DevServer = (() => {
+  class ApiErr extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+  const now = () => new Date().toISOString();
+  let db = null;
+
+  function seed() {
+    const D = 864e5, t0 = Date.now();
+    const iso = (d, hr = 0) => new Date(t0 + d * D + hr * 36e5).toISOString();
+    const U = {
+      admin: ['admin@hff.example', 'HFF System Administrator', 'Super Admin'],
+      claudine: ['claudine.mukamana@hff.example', 'Claudine Mukamana', 'Manager'],
+      aline: ['aline.uwase@hff.example', 'Aline Uwase', 'Marketing'],
+      diane: ['diane.ingabire@hff.example', 'Diane Ingabire', 'Marketing'],
+      bosco: ['jeanbosco.habimana@hff.example', 'Jean Bosco Habimana', 'Sales Representative'],
+      patrick: ['patrick.mugisha@hff.example', 'Patrick Mugisha', 'Sales Representative'],
+      eric: ['eric.nshimiyimana@hff.example', 'Eric Nshimiyimana', 'Finance'],
+      samuel: ['samuel.niyonzima@hff.example', 'Samuel Niyonzima', 'Sales Representative', 'Deactivated']
+    };
+    const users = Object.values(U).map(([email, fullName, role, status], i) => ({ userId: uuid(), email, fullName, role, department: ROLE_DEPARTMENT[role], status: status || 'Active', createdAt: iso(-60 + i), updatedBy: 'admin@hff.example' }));
+    const u = k => ({ email: U[k][0], fullName: U[k][1], role: U[k][2] });
+    const acc = (partnerName, channel, location, focusBrand, skuSummary, orderValueRwf, stage, owner, d) => ({ accountId: uuid(), partnerName, channel, location, focusBrand, skuSummary, orderValueRwf, stage, ownerEmail: u(owner).email, ownerName: u(owner).fullName, updatedAt: iso(-d) });
+    const A = {
+      simba: acc('Simba Supermarket Kimihurura', 'Modern Trade', 'Kigali - Gasabo', 'All Brands', 'Winnaz Paprika 125g, Winnaz Salted 225g, Wheeliez Sweet Cheese 75g, Tsinda Natural Banana Crisps 40g', 2450000, 'Active Order', 'bosco', 1),
+      sawa: acc('Sawa Citi Kicukiro', 'Modern Trade', 'Kigali - Kicukiro', 'Winnaz', 'Winnaz Salt & Vinegar 125g, Winnaz Cheese & Onion 125g, Winnaz Pili Pili 30g', 1380000, 'Negotiation', 'patrick', 2),
+      bourbon: acc('Bourbon Coffee Kigali Heights', 'HORECA', 'Kigali - Gasabo', 'Tsinda', 'Tsinda Natural Banana Crisps 40g, Winnaz Salted 30g', 640000, 'Sampling', 'aline', 3),
+      musanze: acc('Musanze Regional Distributor', 'General Trade / Wholesale', 'Musanze', 'All Brands', 'Winnaz Salted 30g, Winnaz Chomad 30g, Wheeliez Sweet Tomato 12g, Wheeliez Sweet Cheese 12g', 5200000, 'Delivered', 'bosco', 4),
+      rubavu: acc('Rubavu Lakeside Wholesale', 'General Trade / Wholesale', 'Rubavu', 'Winnaz', 'Winnaz Pili Pili 125g, Winnaz Paprika 30g', 1950000, 'Active Order', 'patrick', 5),
+      school: acc('Green Hills Academy Canteen', 'Schools', 'Kigali - Gasabo', 'Wheeliez', 'Wheeliez Sweet Cheese 12g, Wheeliez Sweet Tomato 12g', 420000, 'Negotiation', 'diane', 6),
+      kiosk: acc('Nyabugogo Kiosk Cluster', 'General Trade / Wholesale', 'Kigali - Nyarugenge', 'Winnaz', 'Winnaz Salted 30g, Winnaz Chomad 30g', 310000, 'Lead', 'patrick', 8),
+      huye: acc('Huye Campus Mini-Mart', 'Modern Trade', 'Huye', 'All Brands', 'Winnaz Cheese & Onion 30g, Tsinda Natural Banana Crisps 40g', 0, 'Lead', 'aline', 10)
+    };
+    const task = (department, title, priority, status, a, c, account, due, created) => ({ taskId: uuid(), department, title, priority, status, assignedToEmail: u(a).email, assignedToName: u(a).fullName, createdByEmail: u(c).email, relatedAccountId: account ? A[account].accountId : '', dueDate: addDaysISO(due), createdAt: iso(-created), updatedAt: iso(-created + 1) });
+    const tasks = [
+      task('Sales', 'Confirm Winnaz Paprika 125g restock with Simba Kimihurura', 'High', 'In Progress', 'bosco', 'claudine', 'simba', 1, 3),
+      task('Sales', 'Dispatch 40 cartons to Musanze Regional Distributor', 'High', 'Open', 'patrick', 'bosco', 'musanze', 0, 2),
+      task('Sales', 'Close Sawa Citi shelf-space negotiation for Winnaz 125g range', 'Medium', 'Open', 'patrick', 'claudine', 'sawa', 4, 2),
+      task('Sales', 'Warehouse cycle count — Wheeliez 12g pocket packs', 'Low', 'Completed', 'bosco', 'bosco', null, -1, 6),
+      task('Marketing', 'Tsinda sampling table at Bourbon Coffee Kigali Heights', 'Medium', 'In Progress', 'aline', 'diane', 'bourbon', 2, 4),
+      task('Marketing', 'Wheeliez "Play. Learn. Snack." school activation kit', 'High', 'Open', 'diane', 'claudine', 'school', 5, 1),
+      task('Marketing', 'Respond to Huye customer-care query on Winnaz Cheese & Onion', 'Medium', 'Open', 'aline', 'aline', 'huye', -1, 3),
+      task('Finance', 'Reconcile Musanze distributor invoice (RWF 5,200,000)', 'High', 'Open', 'eric', 'claudine', 'musanze', 2, 2),
+      task('Finance', 'Approve Q1 trade-spend budget for Modern Trade', 'Medium', 'In Progress', 'eric', 'claudine', null, 7, 5),
+      task('Management', 'Review December Rubavu & Musanze route performance', 'Medium', 'Open', 'claudine', 'claudine', 'rubavu', 3, 1)
+    ];
+    const act = (account, brand, type, summary, a, d, hr) => ({ activityId: uuid(), accountId: account ? A[account].accountId : 'GENERAL', accountName: account ? A[account].partnerName : 'General', brand, type, summary, authorEmail: u(a).email, authorName: u(a).fullName, authorRole: u(a).role, timestamp: iso(-d, -hr) });
+    const activities = [
+      act('simba', 'Winnaz', 'Stock Check', 'Paprika 125g down to 6 facings; Salted 225g healthy. Requested reorder before the weekend.', 'bosco', 0, 2),
+      act('musanze', 'Wheeliez', 'Distributor Call', 'Distributor confirmed demand for Sweet Tomato 12g across 14 Musanze kiosks.', 'patrick', 0, 5),
+      act('bourbon', 'Tsinda', 'Store Visit', 'Manager liked Tsinda as a coffee pairing; sampling slot booked for Saturday morning.', 'aline', 1, 1),
+      act('sawa', 'Winnaz', 'Order Update', 'Revised quote shared for the 125g range incl. Salt & Vinegar and Cheese & Onion.', 'patrick', 1, 4),
+      act('huye', 'Winnaz', 'Customer Care', 'Consumer reported a lightly crushed 30g pack; replacement arranged via campus store.', 'aline', 2, 0),
+      act('rubavu', 'Winnaz', 'Order Update', 'PO received for Pili Pili 125g — 25 cartons, delivery Thursday.', 'bosco', 2, 3),
+      act('school', 'Wheeliez', 'Store Visit', 'Canteen lead keen on Wheeliez 12g for break-time; awaiting bursar sign-off.', 'diane', 3, 2),
+      act(null, 'Corporate', 'Order Update', 'December price list circulated to all Modern Trade partners.', 'claudine', 4, 0)
+    ];
+    const s = (k, v) => ({ settingKey: k, settingValue: v, category: SETTING_DEFS[k].category, updatedAt: iso(0), updatedBy: 'admin@hff.example' });
+    const settings = [s('enforce_domain_restriction', 'false'), s('allowed_domain', ''), s('session_timeout_mins', '480'), s('data_export_enabled', 'true'), s('matrix_version', '1.0 · 11 Dec 2026'), s('sa_task_assignment_enabled', 'false')];
+    const auditLogs = [
+      { logId: uuid(), timestamp: iso(0, -1), actorEmail: 'admin@hff.example', actorRole: 'Super Admin', actionType: 'SECURITY_UPDATED', targetEntity: 'SystemSettings', details: 'CRM initialised; default security, privacy and permission settings seeded' },
+      { logId: uuid(), timestamp: iso(0, -1), actorEmail: 'admin@hff.example', actorRole: 'Super Admin', actionType: 'USER_CREATED', targetEntity: 'admin@hff.example', details: 'Bootstrap Super Admin account created by setupSheets()' }
+    ];
+    return { users, tasks, accounts: Object.values(A), activities, settings, auditLogs };
+  }
+
+  const load = () => { db = store.get(DEV_DB_KEY); if (!db || !db.users) { db = seed(); save(); } };
+  const save = () => store.set(DEV_DB_KEY, db);
+  const reset = () => { db = seed(); save(); };
+  const settingsMap = () => Object.fromEntries(db.settings.map(s => [s.settingKey, String(s.settingValue)]));
+  const userBy = email => db.users.find(u => u.email === String(email || '').toLowerCase());
+  const perms = (role, st) => { const p = { ...(ROLE_POLICIES[role] || {}) }; if (role === 'Super Admin' && st.sa_task_assignment_enabled === 'true') p.create_assign_tasks = true; return p; };
+  const cross = c => CROSS_DEPT_ROLES.includes(c.user.role);
+  const audit = (email, role, type, target, details) => db.auditLogs.push({ logId: uuid(), timestamp: now(), actorEmail: email, actorRole: role, actionType: type, targetEntity: target, details });
+  const deny = (c, target, reason) => { audit(c.user.email, c.user.role, 'UNAUTHORIZED_ATTEMPT', target, reason); save(); throw new ApiErr(403, 'Forbidden: ' + reason); };
+  const need = (c, k, label) => { if (!c.perms[k]) deny(c, label, 'Missing permission ' + k); };
+  const en = (v, list, f) => { v = String(v ?? ''); if (!list.includes(v)) throw new ApiErr(400, `Invalid ${f}: "${v}"`); return v; };
+  const txt = (v, f, max) => { v = String(v ?? '').trim(); if (!v) throw new ApiErr(400, f + ' is required'); if (v.length > max) throw new ApiErr(400, `${f} must be ${max} characters or fewer`); return v; };
+  const otxt = (v, max) => { v = String(v ?? '').trim(); if (v.length > max) throw new ApiErr(400, 'Text is too long'); return v; };
+  const odate = v => { v = String(v || '').trim(); if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new ApiErr(400, 'dueDate must be YYYY-MM-DD'); return v; };
+  const money = v => { const n = Number(String(v ?? '0').replace(/[,\s]/g, '').replace(/^RWF/i, '')); if (!Number.isInteger(n) || n < 0) throw new ApiErr(400, 'orderValueRwf must be a non-negative whole number of RWF'); return n; };
+  const accId = id => { id = String(id || '').trim(); if (id && !db.accounts.find(a => a.accountId === id)) throw new ApiErr(400, 'Linked account does not exist'); return id; };
+  const seeTask = (c, t) => cross(c) || t.department === c.user.department;
+  const assignee = (c, email, dept) => {
+    const t = userBy(email);
+    if (!t || t.status !== 'Active') throw new ApiErr(400, 'Assignee must be an active user');
+    if (t.role === 'Super Admin') throw new ApiErr(400, 'Tasks cannot be assigned to Super Admin accounts');
+    if (!cross(c) && t.department !== c.user.department) deny(c, 'assignee:' + t.email, 'Cross-department assignment to ' + t.department);
+    if (t.department !== dept && t.department !== 'Management') throw new ApiErr(400, `Assignee belongs to ${t.department}, not ${dept}`);
+    return t;
+  };
+  const owner = (c, email) => { if (!email) return c.user; const o = userBy(email); if (!o || o.status !== 'Active') throw new ApiErr(400, 'Owner must be an active user'); return o; };
+
+  function auth(email) {
+    const st = settingsMap();
+    if (st.enforce_domain_restriction === 'true' && st.allowed_domain && email.split('@')[1] !== st.allowed_domain) {
+      audit(email, 'None', 'UNAUTHORIZED_ATTEMPT', email, 'Sign-in from outside allowed domain'); save(); throw new ApiErr(403, 'Access denied');
+    }
+    const user = userBy(email);
+    if (!user) { audit(email, 'None', 'UNAUTHORIZED_ATTEMPT', email, 'Sign-in attempt by an email not registered in Users'); save(); throw new ApiErr(403, 'Access denied'); }
+    if (user.status !== 'Active') { audit(email, 'None', 'UNAUTHORIZED_ATTEMPT', email, 'API call by a deactivated account'); save(); throw new ApiErr(403, 'Access denied'); }
+    return { user, perms: perms(user.role, st), settings: st };
+  }
+
+  const routes = {
+    getBootstrap(c) {
+      const p = c.perms;
+      const directory = db.users.filter(u => u.status === 'Active' && u.role !== 'Super Admin').map(({ email, fullName, role, department }) => ({ email, fullName, role, department }));
+      const out = {
+        user: { ...c.user, permissions: p },
+        tasks: db.tasks.filter(t => seeTask(c, t)),
+        accounts: [...db.accounts].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+        activities: [...db.activities].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 100),
+        assignees: cross(c) ? directory : directory.filter(u => u.department === c.user.department),
+        directory,
+        publicSettings: { session_timeout_mins: c.settings.session_timeout_mins, data_export_enabled: c.settings.data_export_enabled, matrix_version: c.settings.matrix_version },
+        serverTime: now()
+      };
+      if (p.create_users || p.edit_users || p.toggle_user_status) out.users = db.users;
+      if (p.manage_security || p.manage_privacy || p.manage_permissions) {
+        out.settings = db.settings;
+        out.auditLogs = [...db.auditLogs].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 250);
+        out.rolePolicies = ROLE_POLICIES;
+      }
+      return out;
+    },
+    getAuditLogs(c) {
+      if (c.user.role !== 'Super Admin') deny(c, 'getAuditLogs', 'Audit logs are restricted to Super Admin');
+      return { auditLogs: [...db.auditLogs].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 250) };
+    },
+    createTask(c, r) {
+      need(c, 'create_assign_tasks', 'createTask');
+      const dept = r.department || c.user.department; en(dept, TASK_DEPARTMENTS, 'department');
+      if (!cross(c) && dept !== c.user.department) deny(c, 'createTask', `Cross-department task creation (${dept}) by ${c.user.role}`);
+      const a = assignee(c, r.assignedToEmail, dept);
+      const t = { taskId: uuid(), department: dept, title: txt(r.title, 'title', 200), priority: r.priority ? en(r.priority, ENUMS.priority, 'priority') : 'Medium', status: 'Open', assignedToEmail: a.email, assignedToName: a.fullName, createdByEmail: c.user.email, relatedAccountId: accId(r.relatedAccountId), dueDate: odate(r.dueDate), createdAt: now(), updatedAt: now() };
+      db.tasks.push(t); return { task: t };
+    },
+    updateTaskStatus(c, r) {
+      const status = en(r.status, ENUMS.taskStatus, 'status');
+      const ids = Array.isArray(r.taskIds) ? r.taskIds : [r.taskId];
+      const targets = ids.map(id => { const t = db.tasks.find(x => x.taskId === id); if (!t) throw new ApiErr(404, 'Task not found'); if (!seeTask(c, t)) deny(c, 'task:' + id, `Status change outside own department (${t.department})`); return t; });
+      targets.forEach(t => { t.status = status; t.updatedAt = now(); });
+      return { tasks: targets };
+    },
+    updateTask(c, r) {
+      need(c, 'create_assign_tasks', 'updateTask');
+      const t = db.tasks.find(x => x.taskId === r.taskId); if (!t) throw new ApiErr(404, 'Task not found');
+      if (!seeTask(c, t)) deny(c, 'task:' + t.taskId, 'Edit of a task outside own department');
+      const dept = r.department !== undefined ? r.department : t.department; en(dept, TASK_DEPARTMENTS, 'department');
+      if (!cross(c) && dept !== c.user.department) deny(c, 'task:' + t.taskId, 'Cross-department reassignment to ' + dept);
+      const next = { ...t };
+      if (r.title !== undefined) next.title = txt(r.title, 'title', 200);
+      if (r.priority !== undefined) next.priority = en(r.priority, ENUMS.priority, 'priority');
+      if (r.status !== undefined) next.status = en(r.status, ENUMS.taskStatus, 'status');
+      if (r.dueDate !== undefined) next.dueDate = odate(r.dueDate);
+      if (r.relatedAccountId !== undefined) next.relatedAccountId = accId(r.relatedAccountId);
+      const a = assignee(c, r.assignedToEmail !== undefined ? r.assignedToEmail : t.assignedToEmail, dept);
+      Object.assign(t, next, { department: dept, assignedToEmail: a.email, assignedToName: a.fullName, updatedAt: now() });
+      return { task: t };
+    },
+    createAccount(c, r) {
+      need(c, 'view_shared_info', 'createAccount');
+      const o = owner(c, r.ownerEmail);
+      const a = { accountId: uuid(), partnerName: txt(r.partnerName, 'partnerName', 120), channel: en(r.channel, ENUMS.channel, 'channel'), location: txt(r.location, 'location', 80), focusBrand: en(r.focusBrand, ENUMS.focusBrand, 'focusBrand'), skuSummary: otxt(r.skuSummary, 500), orderValueRwf: money(r.orderValueRwf), stage: r.stage ? en(r.stage, ENUMS.stage, 'stage') : 'Lead', ownerEmail: o.email, ownerName: o.fullName, updatedAt: now() };
+      db.accounts.push(a); return { account: a };
+    },
+    updateAccount(c, r) {
+      need(c, 'view_shared_info', 'updateAccount');
+      const a = db.accounts.find(x => x.accountId === r.accountId); if (!a) throw new ApiErr(404, 'Account not found');
+      const n = { ...a };
+      if (r.partnerName !== undefined) n.partnerName = txt(r.partnerName, 'partnerName', 120);
+      if (r.channel !== undefined) n.channel = en(r.channel, ENUMS.channel, 'channel');
+      if (r.location !== undefined) n.location = txt(r.location, 'location', 80);
+      if (r.focusBrand !== undefined) n.focusBrand = en(r.focusBrand, ENUMS.focusBrand, 'focusBrand');
+      if (r.skuSummary !== undefined) n.skuSummary = otxt(r.skuSummary, 500);
+      if (r.orderValueRwf !== undefined) n.orderValueRwf = money(r.orderValueRwf);
+      if (r.stage !== undefined) n.stage = en(r.stage, ENUMS.stage, 'stage');
+      if (r.ownerEmail !== undefined) { const o = owner(c, r.ownerEmail); n.ownerEmail = o.email; n.ownerName = o.fullName; }
+      Object.assign(a, n, { updatedAt: now() }); return { account: a };
+    },
+    logActivity(c, r) {
+      need(c, 'view_shared_info', 'logActivity');
+      let accountId = String(r.accountId || 'GENERAL'), accountName = 'General';
+      if (accountId !== 'GENERAL') { const a = db.accounts.find(x => x.accountId === accountId); if (!a) throw new ApiErr(400, 'Unknown accountId'); accountName = a.partnerName; }
+      const x = { activityId: uuid(), accountId, accountName, brand: en(r.brand, ENUMS.activityBrand, 'brand'), type: en(r.type, ENUMS.activityType, 'type'), summary: txt(r.summary, 'summary', 1000), authorEmail: c.user.email, authorName: c.user.fullName, authorRole: c.user.role, timestamp: now() };
+      db.activities.push(x); return { activity: x };
+    },
+    createUser(c, r) {
+      need(c, 'create_users', 'createUser');
+      const email = String(r.email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ApiErr(400, 'A valid Google email is required');
+      const role = en(r.role, ROLES, 'role');
+      if (role === 'Super Admin' && c.user.role !== 'Super Admin') deny(c, email, 'Manager attempted to create a Super Admin account');
+      if (userBy(email)) throw new ApiErr(409, 'A user with this email already exists');
+      const u = { userId: uuid(), email, fullName: txt(r.fullName, 'fullName', 80), role, department: ROLE_DEPARTMENT[role], status: r.status === 'Deactivated' ? 'Deactivated' : 'Active', createdAt: now(), updatedBy: c.user.email };
+      db.users.push(u);
+      audit(c.user.email, c.user.role, 'USER_CREATED', email, `Created ${u.fullName} as ${role} (${u.department}), status ${u.status}`);
+      return { user: u };
+    },
+    updateUser(c, r) {
+      const t = db.users.find(u => u.userId === r.userId); if (!t) throw new ApiErr(404, 'User not found');
+      const role = r.role !== undefined ? en(r.role, ROLES, 'role') : t.role;
+      const status = r.status !== undefined ? en(r.status, ['Active', 'Deactivated'], 'status') : t.status;
+      const name = r.fullName !== undefined ? txt(r.fullName, 'fullName', 80) : t.fullName;
+      const rc = role !== t.role, sc = status !== t.status, nc = name !== t.fullName, self = t.userId === c.user.userId;
+      if ((rc || nc) && !c.perms.edit_users) deny(c, t.email, 'Missing permission edit_users');
+      if (sc && !c.perms.toggle_user_status) deny(c, t.email, 'Missing permission toggle_user_status');
+      if (self && rc) deny(c, t.email, 'Self role modification is not permitted');
+      if (self && sc) deny(c, t.email, 'Users cannot change their own account status');
+      if (c.user.role !== 'Super Admin') {
+        if (t.role === 'Super Admin') deny(c, t.email, 'Manager attempted to modify a Super Admin account');
+        if (role === 'Super Admin') deny(c, t.email, 'Manager attempted to grant the Super Admin role');
+      }
+      if (t.role === 'Super Admin' && (rc || status === 'Deactivated') && db.users.filter(u => u.role === 'Super Admin' && u.status === 'Active').length <= 1) throw new ApiErr(400, 'At least one active Super Admin must remain');
+      const before = { ...t };
+      Object.assign(t, { role, department: ROLE_DEPARTMENT[role], status, fullName: name, updatedBy: c.user.email });
+      if (rc) audit(c.user.email, c.user.role, 'ROLE_CHANGED', t.email, `Role ${before.role} → ${role} (department ${t.department})`);
+      if (sc) audit(c.user.email, c.user.role, 'USER_STATUS_CHANGED', t.email, `Status ${before.status} → ${status}${status === 'Deactivated' ? ' · sessions revoked' : ''}`);
+      if (nc) audit(c.user.email, c.user.role, 'USER_UPDATED', t.email, `Display name "${before.fullName}" → "${name}"`);
+      return { user: t };
+    },
+    updateSystemSetting(c, r) {
+      const key = String(r.settingKey || ''); const def = SETTING_DEFS[key];
+      if (!def) throw new ApiErr(400, 'Unknown setting: ' + key);
+      if (c.user.role !== 'Super Admin') deny(c, key, c.user.role + ' attempted to modify SystemSettings');
+      need(c, { Security: 'manage_security', Privacy: 'manage_privacy', Permissions: 'manage_permissions' }[def.category], key);
+      let v = String(r.settingValue ?? '').trim();
+      if (def.type === 'boolean' && !['true', 'false'].includes(v)) throw new ApiErr(400, 'Value must be true or false');
+      if (def.type === 'int') { const n = Number(v); if (!Number.isInteger(n) || n < def.min || n > def.max) throw new ApiErr(400, `Value must be a whole number between ${def.min} and ${def.max}`); v = String(n); }
+      if (def.type === 'domain') { if (v && !/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(v)) throw new ApiErr(400, 'Enter a domain such as hollandafairfoods.com'); v = v.toLowerCase(); }
+      const st = settingsMap(); const enf = key === 'enforce_domain_restriction' ? v : st.enforce_domain_restriction; const dom = key === 'allowed_domain' ? v : st.allowed_domain;
+      if (enf === 'true') { if (!dom) throw new ApiErr(400, 'Set allowed_domain before enabling domain restriction'); if (c.user.email.split('@')[1] !== dom) throw new ApiErr(400, `Your own account (${c.user.email}) is outside ${dom} — this change would lock you out`); }
+      let row = db.settings.find(s => s.settingKey === key); const prev = row ? row.settingValue : '(unset)';
+      if (!row) { row = { settingKey: key, category: def.category }; db.settings.push(row); }
+      Object.assign(row, { settingValue: v, updatedAt: now(), updatedBy: c.user.email });
+      audit(c.user.email, c.user.role, def.category === 'Security' ? 'SECURITY_UPDATED' : def.category === 'Privacy' ? 'PRIVACY_UPDATED' : 'PERMISSIONS_UPDATED', key, `${key}: "${prev}" → "${v}"`);
+      return { setting: row };
+    }
+  };
+
+  async function handle(method, action, payload, email) {
+    if (!db) load();
+    await new Promise(r => setTimeout(r, 120 + Math.random() * 160));
+    const GET = ['getBootstrap', 'getAuditLogs'];
+    try {
+      if (!routes[action] || (method === 'GET') !== GET.includes(action)) throw new ApiErr(400, `Unknown ${method} action: ${action}`);
+      const c = auth(String(email || '').toLowerCase());
+      const res = routes[action](c, payload || {});
+      save();
+      return JSON.parse(JSON.stringify({ ok: true, ...res }));
+    } catch (e) {
+      if (e instanceof ApiErr) return { ok: false, error: e.message, code: e.code };
+      console.error(e); return { ok: false, error: 'Internal server error', code: 500 };
+    }
+  }
+  return { handle, reset };
+})();
+
+/* ==========================================================================
+   State
+   ========================================================================== */
+const SESSION_KEY = 'hff_crm_session';
+const S = {
+  session: null, user: null, perms: {}, tasks: [], accounts: [], activities: [], assignees: [], directory: [],
+  users: [], settings: [], auditLogs: [], publicSettings: {}, lastSync: null,
+  view: 'workspace', navOpen: false, collapsed: false, drawer: null, sel: new Set(), busy: false,
+  logger: { accountId: 'GENERAL', brand: 'Winnaz', type: 'Store Visit' },
+  f: { taskDept: 'All', taskStatus: 'Active', taskQ: '', actBrand: 'All', acctQ: '', acctChannel: '', acctStage: '', acctBrand: '', acctSort: { key: 'updatedAt', dir: -1 }, skuQ: '', skuBrand: 'All', userQ: '', userRole: '', auditType: '', auditQ: '' },
+  form: {}, lastActivity: Date.now(), authError: ''
+};
+const isCross = () => CROSS_DEPT_ROLES.includes(S.user?.role);
+const canTouchTask = t => S.perms.view_dept_tasks && (isCross() || t.department === S.user.department);
+const canEditTask = t => S.perms.create_assign_tasks && canTouchTask(t);
+const canAdminUsers = () => S.perms.create_users || S.perms.edit_users || S.perms.toggle_user_status;
+const isSA = () => S.user?.role === 'Super Admin' && S.perms.manage_security;
+const accountById = id => S.accounts.find(a => a.accountId === id);
+const exportEnabled = () => String(S.publicSettings.data_export_enabled) === 'true';
+
+/* ==========================================================================
+   API layer — Apps Script transport (no preflight) or DevServer
+   ========================================================================== */
+async function call(method, action, payload = {}) {
+  let res;
+  try {
+    if (S.session.mode === 'dev') {
+      res = await DevServer.handle(method, action, payload, S.session.email);
+    } else if (method === 'GET') {
+      const qs = new URLSearchParams({ action, idToken: S.session.idToken, ...payload });
+      const r = await fetch(`${CONFIG.APPS_SCRIPT_URL}?${qs}`, { method: 'GET', redirect: 'follow' });
+      res = await r.json();
+    } else {
+      // No Content-Type header → sent as text/plain → no CORS preflight
+      const r = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action, idToken: S.session.idToken, ...payload }) });
+      res = await r.json();
+    }
+  } catch (e) {
+    throw new Error('Network error — check your connection and the Apps Script URL.');
+  }
+  if (!res || !res.ok) {
+    if (res && (res.code === 401 || res.error === 'Access denied')) {
+      signOut(res.code === 401 ? (res.error || 'Your session expired.') : 'Access denied — this Google account is not active in the HFF CRM.');
+      const err = new Error(res.error); err.silent = true; throw err;
+    }
+    throw new Error(res?.error || 'Request failed');
+  }
+  return res;
+}
+const api = { get: (a, p) => call('GET', a, p), post: (a, p) => call('POST', a, p) };
+
+async function mutate(action, payload, okMsg) {
+  if (S.busy) return null;
+  S.busy = true; setBusy(true);
+  try {
+    const res = await api.post(action, payload);
+    if (okMsg) toast(okMsg);
+    return res;
+  } catch (e) {
+    if (!e.silent) toast(e.message, true);
+    return null;
+  } finally { S.busy = false; setBusy(false); }
+}
+function setBusy(on) {
+  $$('[data-busy]').forEach(b => {
+    if (on) { b.dataset.wasDisabled = b.disabled ? '1' : ''; b.disabled = true; }
+    else { b.disabled = b.dataset.wasDisabled === '1'; delete b.dataset.wasDisabled; }
+  });
+}
+
+/* ==========================================================================
+   Session & auth
+   ========================================================================== */
+function saveSession(s) { S.session = s; store.set(SESSION_KEY, s); }
+function signOut(reason = '') {
+  store.del(SESSION_KEY);
+  S.session = null; S.user = null; S.perms = {}; S.drawer = null; S.sel.clear(); S.view = 'workspace';
+  S.authError = reason;
+  try { if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect(); } catch (e) { /* noop */ }
+  renderAuth();
+}
+
+function loadGsi(cb) {
+  if (window.google?.accounts?.id) return cb();
+  if ($('#gsi-script')) { $('#gsi-script').addEventListener('load', cb); return; }
+  const s = document.createElement('script');
+  s.id = 'gsi-script'; s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true; s.onload = cb;
+  document.head.appendChild(s);
+}
+function mountGoogleButton() {
+  const el = $('#gsiBtn');
+  if (!el || !CONFIG.GOOGLE_CLIENT_ID) return;
+  loadGsi(() => {
+    google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: onCredential, auto_select: false, cancel_on_tap_outside: true, ux_mode: 'popup' });
+    google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', logo_alignment: 'left', width: Math.min(380, el.clientWidth || 320) });
+  });
+}
+function onCredential(resp) {
+  try {
+    const p = decodeJwt(resp.credential);
+    saveSession({ mode: 'google', idToken: resp.credential, email: String(p.email).toLowerCase(), name: p.name, picture: p.picture, exp: p.exp });
+    boot();
+  } catch (e) { S.authError = 'Could not read the Google credential. Please try again.'; renderAuth(); }
+}
+function devSignIn(role) {
+  saveSession({ mode: 'dev', email: DEV_PEOPLE[role], exp: Math.floor(Date.now() / 1000) + 8 * 3600 });
+  boot();
+}
+
+async function boot() {
+  S.session = S.session || store.get(SESSION_KEY);
+  if (!S.session) return renderAuth();
+  if (S.session.mode === 'google' && S.session.exp * 1000 < Date.now()) return signOut('Your Google session expired. Please sign in again.');
+  if (S.session.mode === 'google' && !CONFIG.APPS_SCRIPT_URL) return signOut('APPS_SCRIPT_URL is not configured in hff_crm.html.');
+  $('#root').innerHTML = `<div class="loading-screen"><div class="box">${hMark(44)}<div class="spinner"></div>Loading your workspace…</div></div>`;
+  try {
+    applyBootstrap(await api.get('getBootstrap'));
+    S.lastActivity = Date.now();
+    renderApp();
+  } catch (e) {
+    if (!e.silent) signOut(e.message);
+  }
+}
+function applyBootstrap(d) {
+  S.user = d.user; S.perms = d.user.permissions || {};
+  S.tasks = d.tasks || []; S.accounts = d.accounts || []; S.activities = d.activities || [];
+  S.assignees = d.assignees || []; S.directory = d.directory || [];
+  S.users = d.users || []; S.settings = d.settings || []; S.auditLogs = d.auditLogs || [];
+  S.publicSettings = d.publicSettings || {}; S.lastSync = Date.now();
+  if (!isCross()) S.f.taskDept = 'All';
+  const allowed = navItems().map(n => n.id);
+  if (!allowed.includes(S.view)) S.view = 'workspace';
+}
+async function refresh(silent = false) {
+  if (!S.session || !S.user) return;
+  try {
+    applyBootstrap(await api.get('getBootstrap'));
+    if (silent) { renderRegions(); renderNav(); } else { renderApp(); toast('Workspace synced'); }
+  } catch (e) { if (!e.silent && !silent) toast(e.message, true); }
+}
+
+/* ==========================================================================
+   Auth screen
+   ========================================================================== */
+function renderAuth() {
+  const live = CONFIG.GOOGLE_CLIENT_ID && CONFIG.APPS_SCRIPT_URL;
+  const roleRows = [
+    ['Marketing', 'Marketing + Customer Service', 'Marketing tasks, shared accounts, field activity'],
+    ['Sales Representative', 'Sales + Warehouse', 'Sales & dispatch tasks, retail accounts'],
+    ['Manager', 'Manager + Admin', 'All departments, task assignment, user admin'],
+    ['Finance', 'Finance', 'Shared info and Finance tasks — view only'],
+    ['Super Admin', 'System', 'Security, privacy, permissions & audit logs']
+  ];
+  $('#root').innerHTML = `
+  <div class="auth">
+    <section class="auth-brand">
+      <div style="display:flex;align-items:center;gap:12px">${hMark(40)}<div class="wordmark"><b>Hollanda FairFoods</b><span>Commercial & Operations CRM</span></div></div>
+      <h1>Every retail partner, task and field visit — <em>in one place.</em></h1>
+      <p>Track Winnaz, Wheeliez and Tsinda from first sample to delivered order across Rwanda's supermarkets, distributors, kiosks, HORECA and schools.</p>
+      <div class="portfolio">
+        <div><b style="color:#E52421">Winnaz</b><span>18 SKUs · Potato Crisps</span></div>
+        <div><b style="color:#4B2620">Wheeliez</b><span>4 SKUs · Kids Adventure Puffs</span></div>
+        <div><b style="color:#6C9A16">Tsinda</b><span>1 SKU · Natural Banana Snacks</span></div>
+      </div>
+      <div class="auth-foot"><span>Produced by Hollanda FairFoods — Made in Rwanda</span><span>v2.1 · Matrix v1.0</span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <p>Use your HFF Google account. Access is granted by a Manager or Super Admin.</p>
+        ${S.authError ? `<div class="notice warn auth-err">${icon('alert', 16)}<div>${h(S.authError)}</div></div>` : ''}
+        <div class="gsi-wrap">
+          ${live ? `<div id="gsiBtn" style="width:100%"></div>` : `<div class="notice">${icon('key', 16)}<div>Add <span class="mono">GOOGLE_CLIENT_ID</span> and <span class="mono">APPS_SCRIPT_URL</span> to the CONFIG block to enable Google sign-in.</div></div>`}
+        </div>
+        ${CONFIG.DEV_PREVIEW_MODE ? `
+          <div class="or">Developer preview</div>
+          <div class="role-list">
+            ${roleRows.map(([r, scope, desc]) => `
+              <button class="role-opt" data-act="dev-signin" data-role="${h(r)}">
+                <div class="grow"><b>${h(r)}</b><span>${h(scope)} · ${h(desc)}</span></div>
+                <span class="go">${icon('arrow', 18)}</span>
+              </button>`).join('')}
+          </div>
+          <button class="deact-link" data-act="dev-signin" data-role="Deactivated">Test a deactivated account</button>
+          <button class="deact-link" data-act="dev-reset" style="margin-left:14px">Reset demo data</button>` : ''}
+      </div>
+    </section>
+  </div>`;
+  if (live) mountGoogleButton();
+}
+
+/* ==========================================================================
+   App shell
+   ========================================================================== */
+function navItems() {
+  const items = [
+    { id: 'workspace', label: 'Tasks & Activity', icon: 'workspace', group: 'Operate' },
+    { id: 'accounts', label: 'Retail Accounts', icon: 'store', group: 'Operate' },
+    { id: 'catalog', label: 'Brand Catalog', icon: 'package', group: 'Operate' }
+  ];
+  if (canAdminUsers()) items.push({ id: 'users', label: 'Team & Users', icon: 'users', group: 'Administer' });
+  if (isSA()) items.push({ id: 'security', label: 'Security & Audit', icon: 'shield', group: 'Administer' });
+  return items;
+}
+const VIEW_TITLES = { workspace: 'Tasks & Activity', accounts: 'Retail Accounts', catalog: 'Brand Catalog', users: 'Team & Users', security: 'Security & Audit' };
+
+function renderApp() {
+  $('#root').innerHTML = `
+  <div class="app ${S.collapsed ? 'collapsed' : ''} ${S.navOpen ? 'nav-open' : ''}" id="app">
+    <aside class="rail" id="rail" aria-label="Main navigation"></aside>
+    <div class="scrim" id="navScrim" data-act="nav-close"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" data-act="nav-open" aria-label="Open menu">${icon('menu', 22)}</button>
+        <div class="only-mobile" style="place-items:center">${hMark(28)}</div>
+        <div class="crumbs"><span class="crumb-root only-desktop">HFF CRM</span><span class="only-desktop">${icon('chevR', 14)}</span><b id="crumbTitle">${h(VIEW_TITLES[S.view])}</b></div>
+        <div class="top-right">
+          ${S.session.mode === 'dev' ? `<span class="preview-tag only-desktop">${icon('eye', 14)} Preview · ${h(S.user.role)}</span>` : ''}
+          <span class="sync only-desktop" id="syncLabel"><span class="dot-live"></span>Synced ${h(timeAgo(new Date(S.lastSync).toISOString()))}</span>
+          <button class="icon-btn" data-act="refresh" aria-label="Refresh">${icon('refresh', 18)}</button>
+          <button class="icon-btn only-mobile" data-act="open-access" aria-label="My access">${avatar(S.user.fullName)}</button>
+        </div>
+      </header>
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+  <div class="scrim drawer-scrim" id="drawerScrim" data-act="drawer-close"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details"></aside>`;
+  renderNav(); renderView(); renderDrawer();
+  if (S.drawer) { $('#drawer').classList.add('open'); $('#drawerScrim').classList.add('show'); }
+}
+
+function renderNav() {
+  const rail = $('#rail'); if (!rail) return;
+  const items = navItems();
+  const openCount = S.tasks.filter(t => t.status !== 'Completed').length;
+  let group = '';
+  rail.innerHTML = `
+    <div class="rail-head">
+      ${hMark(32)}
+      <div class="wordmark"><b>HFF CRM</b><span>Hollanda FairFoods</span></div>
+      <button class="icon-btn only-mobile" style="margin-left:auto" data-act="nav-close" aria-label="Close menu">${icon('x', 20)}</button>
+    </div>
+    <nav class="nav">
+      ${items.map(it => {
+        const lbl = it.group !== group ? `<div class="nav-label">${h(it.group)}</div>` : '';
+        group = it.group;
+        return `${lbl}<button class="nav-item ${S.view === it.id ? 'on' : ''}" data-act="nav" data-view="${it.id}" title="${h(it.label)}">${icon(it.icon, 19)}<span>${h(it.label)}</span>${it.id === 'workspace' ? `<span class="badge">${openCount}</span>` : ''}</button>`;
+      }).join('')}
+    </nav>
+    <div class="rail-foot">
+      <button class="me" data-act="open-access" title="My access">
+        ${avatar(S.user.fullName)}
+        <div class="me-text"><b>${h(S.user.fullName)}</b><span>${h(S.user.role)} · ${h(S.user.department)}</span></div>
+      </button>
+      <div class="foot-actions">
+        <button class="btn btn-sm btn-quiet only-desktop" data-act="collapse" title="Collapse navigation">${icon('sidebar', 16)}</button>
+        <button class="btn btn-sm" data-act="signout">${icon('logout', 16)} Sign out</button>
+      </div>
+      ${S.collapsed ? `<button class="icon-btn only-desktop" style="margin:8px auto 0;display:grid" data-act="collapse" title="Expand navigation">${icon('chevR', 18)}</button>` : ''}
+    </div>`;
+}
+
+function renderView() {
+  const v = $('#view'); if (!v) return;
+  const t = $('#crumbTitle'); if (t) t.textContent = VIEW_TITLES[S.view];
+  ({ workspace: viewWorkspace, accounts: viewAccounts, catalog: viewCatalog, users: viewUsers, security: viewSecurity }[S.view] || viewWorkspace)(v);
+  renderRegions();
+}
+/** Re-render data regions only (keeps inputs & focus intact). */
+function renderRegions() {
+  const regions = { kpis: renderKpis, taskList: renderTaskList, actList: renderActivityList, pipeline: renderPipeline, acctTable: renderAccountsTable, skuGrid: renderCatalogGrid, userTable: renderUsersTable, settingsPanel: renderSettingsPanel, auditTable: renderAuditTable, matrixTable: renderMatrix };
+  Object.entries(regions).forEach(([id, fn]) => { const el = document.getElementById(id); if (el) fn(el); });
+  const sl = $('#syncLabel'); if (sl && S.lastSync) sl.innerHTML = `<span class="dot-live"></span>Synced ${h(timeAgo(new Date(S.lastSync).toISOString()))}`;
+  if (S.drawer && $('#drawer')?.classList.contains('open') && !S.drawer.editing) renderDrawer();
+}
+
+/* ==========================================================================
+   VIEW · Tasks & Activity (default)
+   ========================================================================== */
+function viewWorkspace(el) {
+  const first = String(S.user.fullName).split(' ')[0];
+  const deptTabs = isCross() ? ['All', ...TASK_DEPARTMENTS] : null;
+  el.innerHTML = `
+    <div class="page-h">
+      <div><h1>${greeting()}, ${h(first)}</h1><p>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: KIGALI_TZ })} · ${isCross() ? 'All departments' : h(S.user.department) + ' department'}</p></div>
+      <div class="page-actions">
+        ${S.perms.create_assign_tasks ? `<button class="btn btn-primary" data-act="new-task">${icon('plus', 17)} New task</button>` : ''}
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="split">
+      <section class="card" aria-label="Task queue">
+        <div class="panel-h"><h2>Task queue</h2><span class="ct" id="taskCount"></span>
+          ${!isCross() ? `<span style="margin-left:auto">${deptTag(S.user.department)}</span>` : ''}
+        </div>
+        ${deptTabs ? `<div class="panel-tools"><div class="seg" role="tablist">${deptTabs.map(d => `<button class="${S.f.taskDept === d ? 'on' : ''}" data-act="task-dept" data-v="${d}">${d}<span class="ct" data-dept-ct="${d}"></span></button>`).join('')}</div></div>` : ''}
+        <div class="panel-tools">
+          <div class="seg">${['Active', 'Open', 'In Progress', 'Completed', 'All'].map(s => `<button class="${S.f.taskStatus === s ? 'on' : ''}" data-act="task-status-filter" data-v="${s}">${s}</button>`).join('')}</div>
+          <label class="search"><span class="sr">Search tasks</span>${icon('search', 16)}<input class="input" data-input="taskQ" placeholder="Search tasks, people, accounts" value="${h(S.f.taskQ)}"></label>
+        </div>
+        <div id="batchBar"></div>
+        <div class="tasks" id="taskList"></div>
+      </section>
+      <section class="card" aria-label="Commercial activity">
+        <div class="panel-h"><h2>Commercial activity</h2><span class="dot-live" title="Shared with every team"></span><span class="ct" style="margin-left:auto">Shared · all teams</span></div>
+        ${S.perms.view_shared_info ? loggerHtml() : ''}
+        <div class="stream-filter">${['All', ...ENUMS.activityBrand].map(b => `<button class="chip ${S.f.actBrand === b ? 'on' : ''}" data-act="act-brand" data-v="${b}">${b !== 'All' ? `<span class="bdot" style="background:${BRANDS[b].dot}"></span>` : ''}${b}</button>`).join('')}</div>
+        <div class="stream" id="actList"></div>
+      </section>
+    </div>`;
+}
+
+function loggerHtml() {
+  const L = S.logger;
+  return `<form class="logger" data-form="logger" autocomplete="off">
+    <div class="row">
+      <select class="select" data-change="logger-account" aria-label="Retail partner">
+        <option value="GENERAL">General / no specific partner</option>
+        ${S.accounts.map(a => `<option value="${h(a.accountId)}" ${L.accountId === a.accountId ? 'selected' : ''}>${h(a.partnerName)}</option>`).join('')}
+      </select>
+      <select class="select" data-change="logger-brand" aria-label="Brand">
+        ${ENUMS.activityBrand.map(b => `<option ${L.brand === b ? 'selected' : ''}>${b}</option>`).join('')}
+      </select>
+    </div>
+    <div class="types" role="radiogroup" aria-label="Activity type">
+      ${ENUMS.activityType.map(t => `<button type="button" class="chip ${L.type === t ? 'on' : ''}" data-act="logger-type" data-v="${t}">${icon(ACT_ICON[t], 15)}${t}</button>`).join('')}
+    </div>
+    <textarea class="textarea" name="summary" maxlength="1000" placeholder="What happened? e.g. Paprika 125g down to 6 facings, reorder requested" required></textarea>
+    <div class="logger-foot">
+      <span class="hint">Posted as ${h(S.user.fullName)} · ${h(S.user.role)}</span>
+      <button class="btn btn-dark btn-sm" type="submit" data-busy>Post update</button>
+    </div>
+  </form>`;
+}
+
+function renderKpis(el) {
+  const open = S.tasks.filter(t => t.status !== 'Completed');
+  const overdue = open.filter(t => t.dueDate && daysUntil(t.dueDate) < 0);
+  const weekDue = open.filter(t => t.dueDate && daysUntil(t.dueDate) >= 0 && daysUntil(t.dueDate) <= 7);
+  const pipe = S.accounts.filter(a => ['Negotiation', 'Active Order'].includes(a.stage));
+  const pipeVal = pipe.reduce((s, a) => s + Number(a.orderValueRwf || 0), 0);
+  const weekAct = S.activities.filter(a => Date.now() - new Date(a.timestamp) < 7 * 864e5);
+  const visits = weekAct.filter(a => a.type === 'Store Visit').length;
+  el.innerHTML = `
+    <div class="card kpi accent"><div class="kpi-l">${icon('list', 15)}Open tasks</div><div class="kpi-v">${open.length}</div><div class="kpi-s">${open.filter(t => t.priority === 'High').length} high priority</div></div>
+    <div class="card kpi"><div class="kpi-l">${icon('calendar', 15)}Due in 7 days</div><div class="kpi-v">${weekDue.length}</div><div class="kpi-s">${overdue.length ? `<span class="warn">${overdue.length} overdue</span>` : 'Nothing overdue'}</div></div>
+    <div class="card kpi"><div class="kpi-l">${icon('coins', 15)}Active pipeline</div><div class="kpi-v"><small>RWF</small>${Math.round(pipeVal).toLocaleString('en-US')}</div><div class="kpi-s">${pipe.length} accounts in negotiation or ordering</div></div>
+    <div class="card kpi"><div class="kpi-l">${icon('pulse', 15)}Field activity · 7d</div><div class="kpi-v">${weekAct.length}</div><div class="kpi-s">${visits} store visit${visits === 1 ? '' : 's'}</div></div>`;
+}
+
+function filteredTasks() {
+  const q = S.f.taskQ.trim().toLowerCase();
+  const order = { 'Open': 0, 'In Progress': 0, 'Completed': 1 };
+  const prio = { High: 0, Medium: 1, Low: 2 };
+  return S.tasks.filter(t => {
+    if (isCross() && S.f.taskDept !== 'All' && t.department !== S.f.taskDept) return false;
+    const st = S.f.taskStatus;
+    if (st === 'Active' && t.status === 'Completed') return false;
+    if (!['Active', 'All'].includes(st) && t.status !== st) return false;
+    if (q) { const acc = accountById(t.relatedAccountId); if (![t.title, t.assignedToName, t.department, acc?.partnerName].join(' ').toLowerCase().includes(q)) return false; }
+    return true;
+  }).sort((a, b) => (order[a.status] - order[b.status]) || ((a.dueDate || '9999') .localeCompare(b.dueDate || '9999')) || (prio[a.priority] - prio[b.priority]));
+}
+
+function dueFlag(t) {
+  if (!t.dueDate) return '';
+  const d = daysUntil(t.dueDate);
+  if (t.status === 'Completed') return `<span class="due">${icon('calendar', 13)}${fmtDate(t.dueDate)}</span>`;
+  if (d < 0) return `<span class="due late">${icon('clock', 13)}Overdue ${-d}d</span>`;
+  if (d === 0) return `<span class="due soon">${icon('clock', 13)}Due today</span>`;
+  if (d === 1) return `<span class="due soon">${icon('clock', 13)}Tomorrow</span>`;
+  if (d <= 3) return `<span class="due soon">${icon('calendar', 13)}In ${d} days</span>`;
+  return `<span class="due">${icon('calendar', 13)}${fmtDate(t.dueDate)}</span>`;
+}
+const statusClass = s => s === 'In Progress' ? 's-progress' : s === 'Completed' ? 's-done' : '';
+
+function renderTaskList(el) {
+  const list = filteredTasks();
+  const ct = $('#taskCount'); if (ct) ct.textContent = `${list.length} shown`;
+  $$('[data-dept-ct]').forEach(b => { const d = b.dataset.deptCt; b.textContent = S.tasks.filter(t => t.status !== 'Completed' && (d === 'All' || t.department === d)).length; });
+  [...S.sel].forEach(id => { if (!S.tasks.some(t => t.taskId === id)) S.sel.delete(id); });
+  renderBatchBar();
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">${icon('check', 28)}<b>${S.f.taskQ ? 'No tasks match your search' : 'Queue is clear'}</b>${S.perms.create_assign_tasks ? 'Create a task to get your team moving.' : 'New tasks for your department will appear here.'}</div>`;
+    return;
+  }
+  el.innerHTML = list.map(t => {
+    const acc = accountById(t.relatedAccountId);
+    const touch = canTouchTask(t);
+    const sel = S.sel.has(t.taskId);
+    return `<div class="task ${t.status === 'Completed' ? 'done' : ''} ${sel ? 'sel' : ''}" data-act="open-task" data-id="${h(t.taskId)}">
+      <button class="check ${sel ? 'on' : ''}" data-act="task-select" data-id="${h(t.taskId)}" aria-label="Select task" ${touch ? '' : 'disabled'}>${sel ? icon('check', 12, 2.6) : ''}</button>
+      <button class="stat ${statusClass(t.status)}" data-act="task-cycle" data-id="${h(t.taskId)}" title="${h(t.status)} — click to advance" aria-label="Status ${h(t.status)}" ${touch ? '' : 'disabled'}>${t.status === 'Completed' ? icon('check', 13, 2.6) : ''}</button>
+      <div class="t-main">
+        <div class="t-title">${h(t.title)}</div>
+        <div class="t-sub">${isCross() ? deptTag(t.department) : ''}${acc ? `<span>${h(acc.partnerName)}</span>` : ''}${acc ? '<span class="sep"></span>' : ''}<span>${h(t.status)}</span></div>
+      </div>
+      <div class="t-meta">${prioPill(t.priority)}${dueFlag(t)}${avatar(t.assignedToName)}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderBatchBar() {
+  const bar = $('#batchBar'); if (!bar) return;
+  const n = S.sel.size;
+  bar.innerHTML = n ? `<div class="batch"><b>${n}</b> selected<span class="sp"></span>
+    ${ENUMS.taskStatus.map(s => `<button class="btn" data-act="batch-status" data-v="${s}" data-busy>${s}</button>`).join('')}
+    <button class="btn" data-act="batch-clear" aria-label="Clear selection">${icon('x', 14)}</button></div>` : '';
+}
+
+function renderActivityList(el) {
+  const list = S.activities.filter(a => S.f.actBrand === 'All' || a.brand === S.f.actBrand);
+  if (!list.length) { el.innerHTML = `<div class="empty">${icon('pulse', 28)}<b>No activity yet</b>Log a store visit or stock check above.</div>`; return; }
+  el.innerHTML = list.slice(0, 60).map(a => `
+    <article class="act">
+      ${icon(ACT_ICON[a.type] || 'pulse', 19)}
+      <div>
+        <div class="act-h"><b>${h(a.authorName)}</b>${roleBadge(a.authorRole)}<span class="time" title="${h(fmtDateTime(a.timestamp))}">${h(timeAgo(a.timestamp))}</span></div>
+        <div class="act-acc">${a.accountId !== 'GENERAL' && accountById(a.accountId) ? `<button data-act="open-account" data-id="${h(a.accountId)}">${h(a.accountName)}</button>` : `<span>${h(a.accountName)}</span>`}${brandBadge(a.brand)}<span class="act-type">· ${h(a.type)}</span></div>
+        <p>${h(a.summary)}</p>
+      </div>
+    </article>`).join('');
+}
+
+/* ==========================================================================
+   VIEW · Retail Accounts
+   ========================================================================== */
+function viewAccounts(el) {
+  el.innerHTML = `
+    <div class="page-h">
+      <div><h1>Retail Accounts</h1><p>Shared commercial information · all values in RWF</p></div>
+      <div class="page-actions">
+        ${exportEnabled() ? `<button class="btn" data-act="export-accounts">${icon('download', 17)} Export CSV</button>` : ''}
+        <button class="btn btn-primary" data-act="new-account">${icon('plus', 17)} New account</button>
+      </div>
+    </div>
+    <div class="card pipeline" id="pipeline"></div>
+    <section class="card">
+      <div class="toolbar">
+        <label class="search"><span class="sr">Search accounts</span>${icon('search', 16)}<input class="input" data-input="acctQ" placeholder="Search partner, location, SKU, owner" value="${h(S.f.acctQ)}"></label>
+        <select class="select" data-change="acctChannel" aria-label="Channel"><option value="">All channels</option>${ENUMS.channel.map(c => `<option ${S.f.acctChannel === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        <select class="select" data-change="acctBrand" aria-label="Brand"><option value="">All brands</option>${ENUMS.focusBrand.map(c => `<option ${S.f.acctBrand === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+      </div>
+      <div class="table-wrap" id="acctTable"></div>
+    </section>`;
+}
+
+function renderPipeline(el) {
+  el.innerHTML = ENUMS.stage.map(st => {
+    const list = S.accounts.filter(a => a.stage === st);
+    const val = list.reduce((s, a) => s + Number(a.orderValueRwf || 0), 0);
+    return `<button class="pipe ${S.f.acctStage === st ? 'on' : ''}" data-act="acct-stage" data-v="${h(st)}">
+      <div class="pipe-l">${stagePill(st)}</div>
+      <div class="pipe-v">${rwf(val)}</div>
+      <div class="pipe-c">${list.length} account${list.length === 1 ? '' : 's'}</div>
+    </button>`;
+  }).join('');
+}
+
+function filteredAccounts() {
+  const q = S.f.acctQ.trim().toLowerCase();
+  const { key, dir } = S.f.acctSort;
+  return S.accounts.filter(a =>
+    (!S.f.acctChannel || a.channel === S.f.acctChannel) &&
+    (!S.f.acctStage || a.stage === S.f.acctStage) &&
+    (!S.f.acctBrand || a.focusBrand === S.f.acctBrand) &&
+    (!q || [a.partnerName, a.location, a.skuSummary, a.ownerName, a.channel].join(' ').toLowerCase().includes(q))
+  ).sort((a, b) => {
+    const x = a[key], y = b[key];
+    if (key === 'orderValueRwf') return (Number(x) - Number(y)) * dir;
+    if (key === 'stage') return (ENUMS.stage.indexOf(x) - ENUMS.stage.indexOf(y)) * dir;
+    return String(x).localeCompare(String(y)) * dir;
+  });
+}
+
+function renderAccountsTable(el) {
+  const list = filteredAccounts();
+  const cols = [['partnerName', 'Retail partner', 'sticky-col'], ['channel', 'Channel'], ['location', 'Location'], ['focusBrand', 'Focus brand'], ['skuSummary', 'Key SKUs', '', false], ['orderValueRwf', 'Order value', 'r'], ['stage', 'Stage'], ['ownerName', 'Owner'], ['updatedAt', 'Updated']];
+  const { key, dir } = S.f.acctSort;
+  if (!list.length) { el.innerHTML = `<div class="empty">${icon('store', 28)}<b>No accounts match</b>Adjust filters or add a new retail partner.</div>`; return; }
+  el.innerHTML = `<table>
+    <thead><tr>${cols.map(([k, l, cls = '', sortable = true]) => `<th class="${cls} ${sortable ? 'sortable' : ''} ${key === k ? 'sorted' : ''}" ${sortable ? `data-act="acct-sort" data-k="${k}"` : ''}>${l}${sortable ? `<span class="sort-ic">${icon(key === k ? (dir > 0 ? 'chevU' : 'chevD') : 'sort', 12)}</span>` : ''}</th>`).join('')}</tr></thead>
+    <tbody>${list.map(a => `<tr data-act="open-account" data-id="${h(a.accountId)}">
+      <td class="sticky-col"><div class="cell-main">${h(a.partnerName)}</div></td>
+      <td><span class="cell-sub" style="margin:0;color:var(--body)">${h(a.channel)}</span></td>
+      <td><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--body)">${icon('pin', 14)}${h(a.location)}</span></td>
+      <td>${brandBadge(a.focusBrand)}</td>
+      <td><div class="trunc" title="${h(a.skuSummary)}">${h(a.skuSummary || '—')}</div></td>
+      <td class="r num" style="font-weight:650;white-space:nowrap">${rwf(a.orderValueRwf)}</td>
+      <td>${stagePill(a.stage)}</td>
+      <td><span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap">${avatar(a.ownerName)}${h(a.ownerName)}</span></td>
+      <td class="muted" style="white-space:nowrap">${h(timeAgo(a.updatedAt))}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+function exportAccountsCsv() {
+  const rows = filteredAccounts();
+  const cols = ['partnerName', 'channel', 'location', 'focusBrand', 'skuSummary', 'orderValueRwf', 'stage', 'ownerName', 'ownerEmail', 'updatedAt'];
+  const esc = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const csv = [cols.join(','), ...rows.map(r => cols.map(c => esc(r[c])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `HFF_Retail_Accounts_${todayISO()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(`Exported ${rows.length} accounts`);
+}
+
+/* ==========================================================================
+   VIEW · Brand Catalog (23 SKUs)
+   ========================================================================== */
+function viewCatalog(el) {
+  el.innerHTML = `
+    <div class="page-h">
+      <div><h1>Brand Catalog</h1><p>${SKU_CATALOG.length} SKUs across the Hollanda FairFoods portfolio</p></div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="toolbar" style="border-bottom:0">
+        <label class="search"><span class="sr">Search SKUs</span>${icon('search', 16)}<input class="input" data-input="skuQ" placeholder="Search flavour, pack size or code" value="${h(S.f.skuQ)}"></label>
+        <div class="seg">${['All', 'Winnaz', 'Wheeliez', 'Tsinda'].map(b => `<button class="${S.f.skuBrand === b ? 'on' : ''}" data-act="sku-brand" data-v="${b}">${b}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div id="skuGrid"></div>`;
+}
+const skuStockists = sku => S.accounts.filter(a => String(a.skuSummary).toLowerCase().includes(sku.name.toLowerCase()));
+
+function renderCatalogGrid(el) {
+  const q = S.f.skuQ.trim().toLowerCase();
+  const list = SKU_CATALOG.filter(s => (S.f.skuBrand === 'All' || s.brand === S.f.skuBrand) && (!q || [s.name, s.code, s.fmt].join(' ').toLowerCase().includes(q)));
+  if (!list.length) { el.innerHTML = `<div class="card empty">${icon('package', 28)}<b>No SKUs match</b>Try a flavour like “Paprika” or a size like “125g”.</div>`; return; }
+  el.innerHTML = ['Winnaz', 'Wheeliez', 'Tsinda'].map(b => {
+    const items = list.filter(s => s.brand === b); if (!items.length) return '';
+    const B = BRANDS[b];
+    return `<section class="brand-sec">
+      <div class="brand-h">
+        <span class="brand-name" style="color:${B.ink}">${b}</span>
+        <span class="brand-tag">${B.line} · “${h(B.tagline)}”</span>
+        <span class="muted" style="font-size:12.5px">${items.length} SKU${items.length === 1 ? '' : 's'}</span>
+        <span class="swatches">${B.colors.map(c => `<i style="background:${c}" title="${c}"></i>`).join('')}</span>
+      </div>
+      <div class="sku-grid">${items.map(s => {
+        const n = skuStockists(s).length;
+        return `<button class="card sku" data-act="open-sku" data-code="${s.code}">
+          <div class="sku-strip">${B.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+          <div class="sku-b">
+            <div class="sku-top"><span class="sku-flavor">${h(s.flavor)}</span></div>
+            <span class="mono muted">${s.code}</span>
+            <div class="sku-size">${s.size.replace('g', '')}<small>g · ${h(s.fmt)}</small></div>
+            <div class="sku-foot"><span>${n ? `Listed at ${n} account${n === 1 ? '' : 's'}` : 'Not yet listed'}</span>${icon('chevR', 14)}</div>
+          </div>
+        </button>`;
+      }).join('')}</div>
+    </section>`;
+  }).join('');
+}
+
+/* ==========================================================================
+   VIEW · Team & Users
+   ========================================================================== */
+function viewUsers(el) {
+  el.innerHTML = `
+    <div class="page-h">
+      <div><h1>Team & Users</h1><p>${S.user.role === 'Manager' ? 'Manage Marketing, Sales, Finance and Manager accounts' : 'Manage every account, including Super Admins'}</p></div>
+      <div class="page-actions">${S.perms.create_users ? `<button class="btn btn-primary" data-act="new-user">${icon('plus', 17)} Add user</button>` : ''}</div>
+    </div>
+    <section class="card">
+      <div class="toolbar">
+        <label class="search"><span class="sr">Search users</span>${icon('search', 16)}<input class="input" data-input="userQ" placeholder="Search name or email" value="${h(S.f.userQ)}"></label>
+        <select class="select" data-change="userRole" aria-label="Role"><option value="">All roles</option>${ROLES.map(r => `<option ${S.f.userRole === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
+      </div>
+      <div class="table-wrap" id="userTable"></div>
+    </section>`;
+}
+
+function renderUsersTable(el) {
+  const q = S.f.userQ.trim().toLowerCase();
+  const list = S.users.filter(u => (!S.f.userRole || u.role === S.f.userRole) && (!q || (u.fullName + ' ' + u.email).toLowerCase().includes(q)))
+    .sort((a, b) => (a.status === b.status ? 0 : a.status === 'Active' ? -1 : 1) || a.fullName.localeCompare(b.fullName));
+  if (!list.length) { el.innerHTML = `<div class="empty">${icon('users', 28)}<b>No users match</b></div>`; return; }
+  el.innerHTML = `<table><thead><tr><th class="sticky-col">Person</th><th>Role</th><th>Department</th><th>Status</th><th>Created</th><th>Last modified by</th><th></th></tr></thead>
+    <tbody>${list.map(u => {
+      const prot = S.user.role !== 'Super Admin' && u.role === 'Super Admin';
+      const self = u.userId === S.user.userId;
+      return `<tr data-act="open-user" data-id="${h(u.userId)}">
+        <td class="sticky-col"><div style="display:flex;align-items:center;gap:10px">${avatar(u.fullName)}<div><div class="cell-main">${h(u.fullName)}${self ? ' <span class="muted" style="font-weight:500">(you)</span>' : ''}</div><div class="cell-sub">${h(u.email)}</div></div></div></td>
+        <td>${roleBadge(u.role)}</td>
+        <td class="muted">${h(u.department)}</td>
+        <td><span style="display:inline-flex;align-items:center;gap:7px;font-weight:600;color:${u.status === 'Active' ? 'var(--ink)' : 'var(--muted)'}"><span class="bdot" style="background:${u.status === 'Active' ? 'var(--leaf)' : '#CBD5E1'}"></span>${h(u.status)}</span></td>
+        <td class="muted" style="white-space:nowrap">${h(fmtDate(u.createdAt))}</td>
+        <td class="muted">${h(u.updatedBy || '—')}</td>
+        <td class="r">${prot ? `<span class="muted" title="Protected account" style="display:inline-flex">${icon('lock', 16)}</span>` : `<span class="muted" style="display:inline-flex">${icon('chevR', 16)}</span>`}</td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+/* ==========================================================================
+   VIEW · Security & Audit (Super Admin)
+   ========================================================================== */
+const AUDIT_TYPES = ['USER_CREATED', 'USER_UPDATED', 'ROLE_CHANGED', 'USER_STATUS_CHANGED', 'SECURITY_UPDATED', 'PRIVACY_UPDATED', 'PERMISSIONS_UPDATED', 'UNAUTHORIZED_ATTEMPT'];
+function viewSecurity(el) {
+  const blocked = S.auditLogs.filter(l => l.actionType === 'UNAUTHORIZED_ATTEMPT' && Date.now() - new Date(l.timestamp) < 7 * 864e5).length;
+  el.innerHTML = `
+    <div class="page-h">
+      <div><h1>Security & Audit</h1><p>Exclusive Super Admin console · security, privacy, permissions and the immutable audit trail</p></div>
+      <div class="page-actions"><button class="btn" data-act="reload-audit">${icon('refresh', 16)} Reload audit log</button></div>
+    </div>
+    <div class="kpis">
+      <div class="card kpi accent"><div class="kpi-l">${icon('users', 15)}Active users</div><div class="kpi-v">${S.users.filter(u => u.status === 'Active').length}</div><div class="kpi-s">${S.users.filter(u => u.status !== 'Active').length} deactivated</div></div>
+      <div class="card kpi"><div class="kpi-l">${icon('shield', 15)}Super Admins</div><div class="kpi-v">${S.users.filter(u => u.role === 'Super Admin' && u.status === 'Active').length}</div><div class="kpi-s">Exclusive security authority</div></div>
+      <div class="card kpi"><div class="kpi-l">${icon('alert', 15)}Blocked attempts · 7d</div><div class="kpi-v">${blocked}</div><div class="kpi-s">${blocked ? '<span class="warn">Review below</span>' : 'No unauthorised activity'}</div></div>
+      <div class="card kpi"><div class="kpi-l">${icon('list', 15)}Audit records</div><div class="kpi-v">${S.auditLogs.length}</div><div class="kpi-s">Latest 250 · append-only</div></div>
+    </div>
+    <div class="console">
+      <section class="card"><div class="panel-h"><h2>System settings</h2><span class="ct" style="margin-left:auto">Changes are audited</span></div><div class="divider"></div><div id="settingsPanel"></div></section>
+      <section class="card"><div class="panel-h"><h2>Permissions matrix</h2><span class="ct" style="margin-left:auto">v${h(S.publicSettings.matrix_version || '1.0')}</span></div><div class="table-wrap" id="matrixTable"></div></section>
+      <section class="card span">
+        <div class="panel-h"><h2>Audit trail</h2></div>
+        <div class="toolbar" style="border-top:1px solid var(--line)">
+          <label class="search"><span class="sr">Search audit</span>${icon('search', 16)}<input class="input" data-input="auditQ" placeholder="Search actor, target, details" value="${h(S.f.auditQ)}"></label>
+          <select class="select" data-change="auditType" aria-label="Action type"><option value="">All actions</option>${AUDIT_TYPES.map(t => `<option value="${t}" ${S.f.auditType === t ? 'selected' : ''}>${t.replace(/_/g, ' ').toLowerCase()}</option>`).join('')}</select>
+        </div>
+        <div class="table-wrap" id="auditTable" style="max-height:640px"></div>
+      </section>
+    </div>`;
+}
+
+function renderSettingsPanel(el) {
+  const val = k => (S.settings.find(s => s.settingKey === k) || {}).settingValue ?? '';
+  const meta = k => S.settings.find(s => s.settingKey === k);
+  el.innerHTML = ['Security', 'Privacy', 'Permissions'].map(cat => `
+    <div class="set-group"><h3>${cat}</h3>
+      ${Object.entries(SETTING_DEFS).filter(([, d]) => d.category === cat).map(([k, d]) => {
+        const m = meta(k);
+        const sub = `${h(d.help)}${m?.updatedBy ? ` · ${h(timeAgo(m.updatedAt))} by ${h(m.updatedBy)}` : ''}`;
+        const ctl = d.type === 'boolean'
+          ? `<button class="switch ${val(k) === 'true' ? 'on' : ''}" role="switch" aria-checked="${val(k) === 'true'}" aria-label="${h(d.label)}" data-act="setting-toggle" data-k="${k}" data-busy></button>`
+          : `<input class="input" id="set-${k}" value="${h(val(k))}" ${d.type === 'int' ? `inputmode="numeric"` : ''} placeholder="${d.type === 'domain' ? 'company.com' : ''}"><button class="btn btn-sm" data-act="setting-save" data-k="${k}" data-busy>Save</button>`;
+        return `<div class="set-row"><div class="set-text"><b>${h(d.label)}</b><span>${sub}</span></div><div class="set-ctl">${ctl}</div></div>`;
+      }).join('')}
+    </div>`).join('');
+}
+
+function renderMatrix(el) {
+  const saAssign = (S.settings.find(s => s.settingKey === 'sa_task_assignment_enabled') || {}).settingValue === 'true';
+  const short = { 'Marketing': 'Mktg', 'Sales Representative': 'Sales', 'Manager': 'Mgr', 'Finance': 'Fin', 'Super Admin': 'SA' };
+  el.innerHTML = `<table class="matrix"><thead><tr><th>Permission</th>${ROLES.map(r => `<th title="${h(r)}">${h(short[r])}</th>`).join('')}</tr></thead>
+    <tbody>${Object.keys(PERMISSION_LABELS).map(k => `<tr><td>${h(PERMISSION_LABELS[k])}</td>${ROLES.map(r => {
+      const on = r === 'Super Admin' && k === 'create_assign_tasks' ? saAssign : ROLE_POLICIES[r][k];
+      return `<td><span class="${on ? 'yes' : 'no'}" style="display:inline-flex">${icon(on ? 'check' : 'x', 15, on ? 2.2 : 1.6)}</span></td>`;
+    }).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function renderAuditTable(el) {
+  const q = S.f.auditQ.trim().toLowerCase();
+  const list = S.auditLogs.filter(l => (!S.f.auditType || l.actionType === S.f.auditType) && (!q || [l.actorEmail, l.targetEntity, l.details, l.actorRole].join(' ').toLowerCase().includes(q)));
+  if (!list.length) { el.innerHTML = `<div class="empty">${icon('list', 28)}<b>No audit records match</b></div>`; return; }
+  el.innerHTML = `<table><thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Target</th><th>Details</th></tr></thead>
+    <tbody>${list.map(l => `<tr style="cursor:default">
+      <td class="muted" style="white-space:nowrap" title="${h(l.timestamp)}">${h(fmtDateTime(l.timestamp))}</td>
+      <td><span class="pill act-${h(l.actionType)}">${h(l.actionType.replace(/_/g, ' ').toLowerCase())}</span></td>
+      <td><div class="cell-main" style="font-weight:550">${h(l.actorEmail)}</div><div class="cell-sub">${h(l.actorRole)}</div></td>
+      <td style="white-space:nowrap">${h(l.targetEntity)}</td>
+      <td style="color:var(--body);min-width:240px">${h(l.details)}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+/* ==========================================================================
+   Drawer (slide-over inspector · full-screen sheet on mobile)
+   ========================================================================== */
+function openDrawer(d) { S.drawer = d; renderDrawer(); requestAnimationFrame(() => { $('#drawer')?.classList.add('open'); $('#drawerScrim')?.classList.add('show'); }); }
+function closeDrawer() { S.drawer = null; $('#drawer')?.classList.remove('open'); $('#drawerScrim')?.classList.remove('show'); }
+function renderDrawer() {
+  const el = $('#drawer'); if (!el) return;
+  if (!S.drawer) { el.classList.remove('open'); $('#drawerScrim')?.classList.remove('show'); return; }
+  const fn = { task: drawerTask, 'task-form': drawerTaskForm, account: drawerAccount, 'account-form': drawerAccountForm, sku: drawerSku, user: drawerUser, 'user-form': drawerUserForm, access: drawerAccess }[S.drawer.type];
+  el.innerHTML = fn ? fn(S.drawer) : '';
+}
+const drHead = (eyebrow, title, sub = '') => `<div class="dr-head"><div style="flex:1;min-width:0"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}</div><button class="icon-btn" data-act="drawer-close" aria-label="Close">${icon('x', 20)}</button></div>`;
+
+/* --- Task inspector --- */
+function drawerTask({ id }) {
+  const t = S.tasks.find(x => x.taskId === id);
+  if (!t) return drHead('Task', 'Task not found') + `<div class="dr-body"><div class="notice">${icon('alert', 16)}<div>This task is no longer visible to you.</div></div></div>`;
+  const acc = accountById(t.relatedAccountId);
+  const touch = canTouchTask(t);
+  const creator = S.directory.find(u => u.email === t.createdByEmail)?.fullName || t.createdByEmail;
+  return `${drHead('Task · ' + h(t.department), h(t.title), `${prioPill(t.priority)}${dueFlag(t)}`)}
+  <div class="dr-body">
+    <div><div class="sec-t">Status</div>
+      <div class="seg" style="width:100%">${ENUMS.taskStatus.map(s => `<button style="flex:1" class="${t.status === s ? 'on' : ''}" data-act="task-set-status" data-id="${h(t.taskId)}" data-v="${s}" ${touch ? '' : 'disabled'} data-busy>${s}</button>`).join('')}</div>
+      ${!touch ? `<div class="hint" style="margin-top:8px">Only ${h(t.department)} or managers can update this task.</div>` : ''}
+    </div>
+    <dl class="kv">
+      <dt>Assignee</dt><dd style="display:flex;align-items:center;gap:8px">${avatar(t.assignedToName)}${h(t.assignedToName)}</dd>
+      <dt>Department</dt><dd>${deptTag(t.department)}</dd>
+      <dt>Due date</dt><dd>${t.dueDate ? h(fmtDate(t.dueDate)) + ' ' + new Date(t.dueDate + 'T12:00:00Z').getUTCFullYear() : '—'}</dd>
+      <dt>Created by</dt><dd>${h(creator)}</dd>
+      <dt>Created</dt><dd>${h(fmtDateTime(t.createdAt))}</dd>
+      <dt>Last update</dt><dd>${h(timeAgo(t.updatedAt))}</dd>
+    </dl>
+    ${acc ? `<div><div class="sec-t">Linked retail account</div>
+      <button class="card" style="width:100%;padding:14px;text-align:left;display:flex;gap:12px;align-items:center" data-act="open-account" data-id="${h(acc.accountId)}">
+        <div style="flex:1;min-width:0"><div style="font-weight:650">${h(acc.partnerName)}</div><div class="hint">${h(acc.channel)} · ${h(acc.location)}</div></div>
+        <div style="text-align:right"><div class="num" style="font-weight:650">${rwf(acc.orderValueRwf)}</div>${stagePill(acc.stage)}</div>
+      </button></div>` : ''}
+  </div>
+  ${canEditTask(t) ? `<div class="dr-foot"><button class="btn" data-act="edit-task" data-id="${h(t.taskId)}">${icon('edit', 16)} Edit task</button></div>` : ''}`;
+}
+
+/* --- Task create / edit form --- */
+function drawerTaskForm({ id }) {
+  const t = id ? S.tasks.find(x => x.taskId === id) : null;
+  const dept = S.form.taskDept || t?.department || (isCross() ? 'Sales' : S.user.department);
+  const people = S.assignees.filter(u => isCross() ? (u.department === dept || u.department === 'Management') : u.department === S.user.department);
+  const cur = t?.assignedToEmail || (people.find(p => p.email === S.user.email) ? S.user.email : people[0]?.email);
+  return `${drHead(t ? 'Edit task' : 'New task', t ? h(t.title) : 'Create & assign a task', isCross() ? 'Managers can assign across all departments' : `Scoped to ${h(S.user.department)}`)}
+  <form class="dr-body" id="taskForm" data-form="task" data-id="${h(id || '')}" autocomplete="off">
+    <div class="field"><label for="tf-title">Task</label><input class="input" id="tf-title" name="title" maxlength="200" required value="${h(t?.title || '')}" placeholder="e.g. Restock Winnaz Paprika 125g at Simba"></div>
+    <div class="grid2">
+      <div class="field"><label for="tf-dept">Department</label>
+        <select class="select" id="tf-dept" name="department" data-change="task-form-dept" ${isCross() ? '' : 'disabled'}>
+          ${(isCross() ? TASK_DEPARTMENTS : [S.user.department]).map(d => `<option ${d === dept ? 'selected' : ''}>${d}</option>`).join('')}
+        </select></div>
+      <div class="field"><label for="tf-assignee">Assignee</label>
+        <select class="select" id="tf-assignee" name="assignedToEmail" required>
+          ${people.length ? people.map(p => `<option value="${h(p.email)}" ${p.email === cur ? 'selected' : ''}>${h(p.fullName)}${p.department !== dept ? ' · ' + h(p.department) : ''}</option>`).join('') : '<option value="">No active people in this department</option>'}
+        </select></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="tf-prio">Priority</label><select class="select" id="tf-prio" name="priority">${ENUMS.priority.map(p => `<option ${(t?.priority || 'Medium') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
+      <div class="field"><label for="tf-due">Due date</label><input class="input" type="date" id="tf-due" name="dueDate" value="${h(t?.dueDate || addDaysISO(2))}"></div>
+    </div>
+    <div class="field"><label for="tf-acc">Linked retail account <span class="muted" style="font-weight:500">· optional</span></label>
+      <select class="select" id="tf-acc" name="relatedAccountId"><option value="">None</option>${S.accounts.map(a => `<option value="${h(a.accountId)}" ${t?.relatedAccountId === a.accountId ? 'selected' : ''}>${h(a.partnerName)}</option>`).join('')}</select></div>
+    ${t ? `<div class="field"><label for="tf-status">Status</label><select class="select" id="tf-status" name="status">${ENUMS.taskStatus.map(s => `<option ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>` : ''}
+  </form>
+  <div class="dr-foot"><button class="btn" data-act="drawer-close">Cancel</button><button class="btn btn-primary" data-act="submit-form" data-target="taskForm" data-busy>${t ? 'Save changes' : 'Create task'}</button></div>`;
+}
+
+/* --- Account inspector --- */
+function parseSkus(summary) {
+  const parts = String(summary || '').split(',').map(s => s.trim()).filter(Boolean);
+  return parts.map(p => SKU_CATALOG.find(s => s.name.toLowerCase() === p.toLowerCase()) || { name: p, brand: 'Corporate', unknown: true });
+}
+function drawerAccount({ id }) {
+  const a = accountById(id);
+  if (!a) return drHead('Account', 'Account not found');
+  const acts = S.activities.filter(x => x.accountId === a.accountId);
+  const orders = acts.filter(x => x.type === 'Order Update');
+  const tasks = S.tasks.filter(t => t.relatedAccountId === a.accountId);
+  const skus = parseSkus(a.skuSummary);
+  return `${drHead(h(a.channel), h(a.partnerName), `${icon('pin', 14)}${h(a.location)}<span class="muted">·</span>${brandBadge(a.focusBrand)}`)}
+  <div class="dr-body">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><div class="sec-t" style="margin-bottom:4px">Order value</div><div class="big-val"><small>RWF</small>${Math.round(a.orderValueRwf).toLocaleString('en-US')}</div></div>
+      ${stagePill(a.stage)}
+    </div>
+    <div class="seg" style="width:100%;overflow-x:auto">${ENUMS.stage.map(s => `<button style="flex:1;padding:0 8px" class="${a.stage === s ? 'on' : ''}" data-act="acct-set-stage" data-id="${h(a.accountId)}" data-v="${s}" data-busy>${s.replace(' Order', '')}</button>`).join('')}</div>
+    <dl class="kv">
+      <dt>Owner</dt><dd style="display:flex;align-items:center;gap:8px">${avatar(a.ownerName)}${h(a.ownerName)}</dd>
+      <dt>Channel</dt><dd>${h(a.channel)}</dd>
+      <dt>Last updated</dt><dd>${h(fmtDateTime(a.updatedAt))}</dd>
+    </dl>
+    <div><div class="sec-t">SKU mix <span class="ct">${skus.length}</span></div>
+      ${skus.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${skus.map(s => `<span class="chip" style="cursor:default"><span class="bdot" style="background:${(BRANDS[s.brand] || BRANDS.Corporate).dot}"></span>${h(s.name)}</span>`).join('')}</div>` : '<div class="hint">No SKUs recorded yet.</div>'}
+    </div>
+    <div><div class="sec-t">Linked tasks <span class="ct">${tasks.length}</span></div>
+      ${tasks.length ? `<div class="mini">${tasks.map(t => `<button class="mini-row" data-act="open-task" data-id="${h(t.taskId)}"><span class="stat ${statusClass(t.status)}" style="pointer-events:none">${t.status === 'Completed' ? icon('check', 13, 2.6) : ''}</span><div class="grow"><b>${h(t.title)}</b><span>${h(t.assignedToName)} · ${h(t.department)}</span></div>${prioPill(t.priority)}</button>`).join('')}</div>` : `<div class="hint">${isCross() ? 'No tasks linked to this account.' : `No ${h(S.user.department)} tasks linked to this account.`}</div>`}
+    </div>
+    <div><div class="sec-t">Order history <span class="ct">${orders.length}</span></div>
+      ${orders.length ? `<div class="timeline">${orders.map(x => `<div class="tl order"><div class="tl-h"><b>${h(x.authorName)}</b>· ${h(fmtDateTime(x.timestamp))}</div><p>${h(x.summary)}</p></div>`).join('')}</div>` : '<div class="hint">No order updates logged yet.</div>'}
+    </div>
+    <div><div class="sec-t">Audit notes & field activity <span class="ct">${acts.length}</span></div>
+      ${acts.length ? `<div class="timeline">${acts.map(x => `<div class="tl ${x.type === 'Order Update' ? 'order' : ''}"><div class="tl-h"><b>${h(x.type)}</b>· ${h(x.authorName)} · ${h(timeAgo(x.timestamp))} · ${h(x.brand)}</div><p>${h(x.summary)}</p></div>`).join('')}</div>` : '<div class="hint">No activity yet.</div>'}
+    </div>
+    <form class="logger" style="margin:0" data-form="acct-note" data-id="${h(a.accountId)}">
+      <div class="label" style="margin-bottom:8px">Log for this account</div>
+      <div class="grid2" style="gap:8px">
+        <select class="select" name="type">${ENUMS.activityType.map(t => `<option>${t}</option>`).join('')}</select>
+        <select class="select" name="brand">${ENUMS.activityBrand.map(b => `<option ${(a.focusBrand === b) ? 'selected' : ''}>${b}</option>`).join('')}</select>
+      </div>
+      <textarea class="textarea" name="summary" style="margin-top:8px" maxlength="1000" placeholder="Add a note, order update or stock check…" required></textarea>
+      <div class="logger-foot"><span></span><button class="btn btn-dark btn-sm" type="submit" data-busy>Add note</button></div>
+    </form>
+  </div>
+  <div class="dr-foot"><button class="btn" data-act="edit-account" data-id="${h(a.accountId)}">${icon('edit', 16)} Edit account</button></div>`;
+}
+
+/* --- Account create / edit --- */
+function drawerAccountForm({ id }) {
+  const a = id ? accountById(id) : null;
+  if (!S.form.skus) S.form.skus = new Set(parseSkus(a?.skuSummary).filter(s => !s.unknown).map(s => s.name));
+  const sel = S.form.skus;
+  const owners = S.directory;
+  return `${drHead(a ? 'Edit account' : 'New retail account', a ? h(a.partnerName) : 'Add a retail partner', 'Shared with every team')}
+  <form class="dr-body" id="acctForm" data-form="account" data-id="${h(id || '')}" autocomplete="off">
+    <div class="field"><label for="af-name">Partner name</label><input class="input" id="af-name" name="partnerName" required maxlength="120" value="${h(a?.partnerName || '')}" placeholder="e.g. Simba Supermarket Kimihurura"></div>
+    <div class="grid2">
+      <div class="field"><label for="af-ch">Channel</label><select class="select" id="af-ch" name="channel">${ENUMS.channel.map(c => `<option ${a?.channel === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label for="af-loc">Location</label><input class="input" id="af-loc" name="location" required maxlength="80" value="${h(a?.location || '')}" placeholder="Kigali - Gasabo" list="locs"><datalist id="locs">${['Kigali - Gasabo', 'Kigali - Kicukiro', 'Kigali - Nyarugenge', 'Musanze', 'Rubavu', 'Huye', 'Muhanga', 'Rusizi', 'Nyagatare', 'Rwamagana'].map(l => `<option value="${l}">`).join('')}</datalist></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="af-brand">Focus brand</label><select class="select" id="af-brand" name="focusBrand">${ENUMS.focusBrand.map(c => `<option ${(a?.focusBrand || 'All Brands') === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label for="af-stage">Stage</label><select class="select" id="af-stage" name="stage">${ENUMS.stage.map(c => `<option ${(a?.stage || 'Lead') === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="af-val">Order value (RWF)</label><input class="input num" id="af-val" name="orderValueRwf" inputmode="numeric" data-input="rwf-mask" value="${a ? Math.round(a.orderValueRwf).toLocaleString('en-US') : '0'}"></div>
+      <div class="field"><label for="af-owner">Owner</label><select class="select" id="af-owner" name="ownerEmail">${owners.map(o => `<option value="${h(o.email)}" ${(a?.ownerEmail || S.user.email) === o.email ? 'selected' : ''}>${h(o.fullName)}</option>`).join('')}${!owners.some(o => o.email === S.user.email) && !a ? `<option value="${h(S.user.email)}" selected>${h(S.user.fullName)}</option>` : ''}</select></div>
+    </div>
+    <div class="field"><span class="label">Key SKUs <span class="muted" style="font-weight:500">· ${sel.size} selected</span></span>
+      <div class="sku-picker">${['Winnaz', 'Wheeliez', 'Tsinda'].map(b => `<div class="grp">${b}</div>${SKU_CATALOG.filter(s => s.brand === b).map(s => `<button type="button" class="chip ${sel.has(s.name) ? 'on' : ''}" data-act="sku-toggle" data-name="${h(s.name)}">${h(s.flavor)} ${s.size}</button>`).join('')}`).join('')}</div>
+    </div>
+  </form>
+  <div class="dr-foot"><button class="btn" data-act="drawer-close">Cancel</button><button class="btn btn-primary" data-act="submit-form" data-target="acctForm" data-busy>${a ? 'Save changes' : 'Create account'}</button></div>`;
+}
+
+/* --- SKU inspector --- */
+function drawerSku({ code }) {
+  const s = SKU_CATALOG.find(x => x.code === code); if (!s) return '';
+  const B = BRANDS[s.brand];
+  const list = skuStockists(s);
+  const total = list.reduce((x, a) => x + Number(a.orderValueRwf || 0), 0);
+  return `${drHead(`${s.brand} · ${B.line}`, h(s.flavor) + ' ' + s.size, `<span class="mono">${s.code}</span><span class="muted">·</span>${h(s.fmt)}`)}
+  <div class="dr-body">
+    <div class="card" style="overflow:hidden"><div class="sku-strip" style="height:6px">${B.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      <dl class="kv" style="padding:16px">
+        <dt>Brand</dt><dd style="color:${B.ink};font-weight:700">${s.brand}</dd>
+        <dt>Flavour</dt><dd>${h(s.flavor)}</dd><dt>Pack size</dt><dd>${s.size} · ${h(s.fmt)}</dd>
+        <dt>Promise</dt><dd>“${h(B.tagline)}”</dd>
+      </dl></div>
+    <div><div class="sec-t">Listed at <span class="ct">${list.length} account${list.length === 1 ? '' : 's'}</span></div>
+      ${list.length ? `<div class="mini">${list.map(a => `<button class="mini-row" data-act="open-account" data-id="${h(a.accountId)}"><div class="grow"><b>${h(a.partnerName)}</b><span>${h(a.location)} · ${h(a.channel)}</span></div>${stagePill(a.stage)}</button>`).join('')}</div>
+        <div class="hint" style="margin-top:10px">Combined order value of these accounts: <b class="num" style="color:var(--ink)">${rwf(total)}</b></div>` : '<div class="hint">No retail account lists this SKU yet.</div>'}
+    </div>
+  </div>`;
+}
+
+/* --- User inspector & form --- */
+function drawerUser({ id }) { return drawerUserForm({ id }); }
+function drawerUserForm({ id }) {
+  const u = id ? S.users.find(x => x.userId === id) : null;
+  const self = u && u.userId === S.user.userId;
+  const actorSA = S.user.role === 'Super Admin';
+  const prot = u && !actorSA && u.role === 'Super Admin';
+  const roleOpts = ROLES.filter(r => actorSA || r !== 'Super Admin');
+  const roleLocked = prot || self || !S.perms.edit_users;
+  const statusLocked = prot || self || !S.perms.toggle_user_status;
+  const status = S.form.userStatus || u?.status || 'Active';
+  const lastSA = u && u.role === 'Super Admin' && S.users.filter(x => x.role === 'Super Admin' && x.status === 'Active').length <= 1;
+  return `${drHead(u ? 'User account' : 'Add user', u ? h(u.fullName) : 'Invite a team member', u ? `${h(u.email)}` : 'They sign in with this Google account')}
+  <form class="dr-body" id="userForm" data-form="user" data-id="${h(id || '')}" autocomplete="off">
+    ${prot ? `<div class="notice warn">${icon('lock', 16)}<div><b>Protected account.</b> Managers cannot create, edit or deactivate Super Admin accounts.</div></div>` : ''}
+    ${self ? `<div class="notice">${icon('shield', 16)}<div>You can't change your own role or account status (anti-self-escalation).</div></div>` : ''}
+    <div class="field"><label for="uf-name">Full name</label><input class="input" id="uf-name" name="fullName" required maxlength="80" value="${h(u?.fullName || '')}" ${prot || !S.perms.edit_users && u ? 'disabled' : ''}></div>
+    <div class="field"><label for="uf-email">Google email</label><input class="input" id="uf-email" name="email" type="email" required value="${h(u?.email || '')}" ${u ? 'disabled' : ''} placeholder="name@company.com"><span class="hint">${u ? 'Email is the sign-in identity and cannot be changed.' : 'Must be a Google account (Gmail or Workspace).'}</span></div>
+    <div class="field"><label for="uf-role">Role</label>
+      <select class="select" id="uf-role" name="role" ${roleLocked && u ? 'disabled' : ''} data-change="user-role-preview">
+        ${(prot ? ['Super Admin'] : roleOpts).map(r => `<option ${(u?.role || 'Sales Representative') === r ? 'selected' : ''}>${r}</option>`).join('')}
+      </select>
+      <span class="hint" id="uf-dept">Department: <b>${h(ROLE_DEPARTMENT[u?.role || 'Sales Representative'])}</b></span>
+    </div>
+    <div class="set-row" style="border:1px solid var(--line);border-radius:var(--r);padding:12px 14px">
+      <div class="set-text"><b>Account active</b><span>${status === 'Active' ? 'Can sign in and use the CRM' : 'All sessions are blocked immediately'}</span></div>
+      <button type="button" class="switch ${status === 'Active' ? 'on' : ''}" role="switch" aria-checked="${status === 'Active'}" data-act="user-status-toggle" ${(statusLocked && u) || lastSA ? 'disabled' : ''}></button>
+    </div>
+    ${lastSA ? `<div class="hint">This is the last active Super Admin — it cannot be deactivated or demoted.</div>` : ''}
+    ${u ? `<dl class="kv"><dt>Created</dt><dd>${h(fmtDateTime(u.createdAt))}</dd><dt>Modified by</dt><dd>${h(u.updatedBy || '—')}</dd></dl>` : ''}
+  </form>
+  ${prot ? '' : `<div class="dr-foot"><button class="btn" data-act="drawer-close">Cancel</button><button class="btn btn-primary" data-act="submit-form" data-target="userForm" data-busy>${u ? 'Save changes' : 'Create user'}</button></div>`}`;
+}
+
+/* --- My access --- */
+function drawerAccess() {
+  return `${drHead('My access', h(S.user.fullName), `${roleBadge(S.user.role)}${deptTag(S.user.department)}`)}
+  <div class="dr-body">
+    <dl class="kv"><dt>Email</dt><dd>${h(S.user.email)}</dd><dt>Session</dt><dd>${S.session.mode === 'dev' ? 'Developer preview (offline mock)' : 'Google Identity Services'}</dd><dt>Timeout</dt><dd>${h(S.publicSettings.session_timeout_mins || '480')} minutes</dd><dt>Matrix</dt><dd>v${h(S.publicSettings.matrix_version || '1.0')}</dd></dl>
+    <div><div class="sec-t">Permissions</div><div class="perm-list">
+      ${Object.keys(PERMISSION_LABELS).map(k => `<div class="perm"><span class="${S.perms[k] ? 'yes' : 'no'}" style="display:inline-flex">${icon(S.perms[k] ? 'check' : 'x', 16, S.perms[k] ? 2.2 : 1.6)}</span>${h(PERMISSION_LABELS[k])}<code>${k}</code></div>`).join('')}
+    </div></div>
+    <div class="notice">${icon('shield', 16)}<div>Every permission is enforced on the server. Hidden buttons are only a convenience.</div></div>
+    ${S.session.mode === 'dev' ? `<div><div class="sec-t">Switch preview role</div><div class="role-list">${ROLES.map(r => `<button class="role-opt" style="min-height:48px" data-act="dev-switch" data-role="${h(r)}"><div class="grow"><b>${h(r)}</b></div>${r === S.user.role ? `<span class="muted">${icon('check', 16)}</span>` : `<span class="go">${icon('arrow', 16)}</span>`}</button>`).join('')}</div></div>` : ''}
+  </div>
+  <div class="dr-foot"><button class="btn" data-act="signout">${icon('logout', 16)} Sign out</button></div>`;
+}
+
+/* ==========================================================================
+   Toasts
+   ========================================================================== */
+function toast(msg, err = false) {
+  const wrap = $('#toasts'); if (!wrap) return;
+  const t = document.createElement('div');
+  t.className = 'toast' + (err ? ' err' : '');
+  t.innerHTML = `${icon(err ? 'alert' : 'check', 16, 2)}<div>${h(msg)}</div>`;
+  wrap.appendChild(t);
+  setTimeout(() => { t.style.transition = 'opacity .25s, transform .25s'; t.style.opacity = '0'; t.style.transform = 'translateY(6px)'; setTimeout(() => t.remove(), 260); }, err ? 5200 : 2600);
+}
+
+/* ==========================================================================
+   Mutations
+   ========================================================================== */
+function upsert(arr, key, item) { const i = arr.findIndex(x => x[key] === item[key]); if (i >= 0) arr[i] = item; else arr.unshift(item); }
+const NEXT_STATUS = { 'Open': 'In Progress', 'In Progress': 'Completed', 'Completed': 'Open' };
+
+async function setTaskStatus(ids, status) {
+  const res = await mutate('updateTaskStatus', ids.length === 1 ? { taskId: ids[0], status } : { taskIds: ids, status }, ids.length > 1 ? `${ids.length} tasks marked ${status}` : `Marked ${status}`);
+  if (!res) return;
+  res.tasks.forEach(t => upsert(S.tasks, 'taskId', t));
+  renderRegions(); renderNav();
+}
+
+async function submitTaskForm(form) {
+  const fd = new FormData(form); const id = form.dataset.id;
+  const payload = { title: fd.get('title'), department: isCross() ? fd.get('department') : S.user.department, assignedToEmail: fd.get('assignedToEmail'), priority: fd.get('priority'), dueDate: fd.get('dueDate'), relatedAccountId: fd.get('relatedAccountId') };
+  if (id) { payload.taskId = id; payload.status = fd.get('status'); }
+  const res = await mutate(id ? 'updateTask' : 'createTask', payload, id ? 'Task updated' : 'Task created & assigned');
+  if (!res) return;
+  upsert(S.tasks, 'taskId', res.task); S.form = {};
+  openDrawer({ type: 'task', id: res.task.taskId });
+  renderRegions(); renderNav();
+}
+
+async function submitAccountForm(form) {
+  const fd = new FormData(form); const id = form.dataset.id;
+  const payload = { partnerName: fd.get('partnerName'), channel: fd.get('channel'), location: fd.get('location'), focusBrand: fd.get('focusBrand'), stage: fd.get('stage'), orderValueRwf: parseRwf(fd.get('orderValueRwf')), ownerEmail: fd.get('ownerEmail'), skuSummary: [...(S.form.skus || [])].join(', ') };
+  if (id) payload.accountId = id;
+  const res = await mutate(id ? 'updateAccount' : 'createAccount', payload, id ? 'Account updated' : 'Retail account created');
+  if (!res) return;
+  upsert(S.accounts, 'accountId', res.account); S.form = {};
+  openDrawer({ type: 'account', id: res.account.accountId });
+  renderRegions();
+}
+
+async function submitUserForm(form) {
+  const fd = new FormData(form); const id = form.dataset.id;
+  const u = id ? S.users.find(x => x.userId === id) : null;
+  const payload = { fullName: fd.get('fullName') ?? u?.fullName, status: S.form.userStatus || u?.status || 'Active' };
+  const role = fd.get('role'); if (role) payload.role = role;
+  if (id) payload.userId = id; else payload.email = fd.get('email');
+  const res = await mutate(id ? 'updateUser' : 'createUser', payload, id ? 'User updated' : 'User created');
+  if (!res) return;
+  upsert(S.users, 'userId', res.user); S.form = {};
+  await refresh(true);
+  closeDrawer();
+}
+
+async function postActivity(form, accountId, brand, type) {
+  const summary = form.querySelector('[name=summary]').value.trim();
+  if (!summary) return toast('Add a short note first', true);
+  const res = await mutate('logActivity', { accountId, brand, type, summary }, 'Update posted to the shared stream');
+  if (!res) return;
+  S.activities.unshift(res.activity);
+  form.querySelector('[name=summary]').value = '';
+  renderRegions();
+}
+
+/* ==========================================================================
+   Event delegation
+   ========================================================================== */
+const ACTIONS = {
+  'dev-signin': el => devSignIn(el.dataset.role),
+  'dev-reset': () => { DevServer.reset(); toast('Demo data reset'); },
+  'dev-switch': el => { store.del(SESSION_KEY); S.session = null; S.drawer = null; S.f.taskDept = 'All'; devSignIn(el.dataset.role); },
+  'signout': () => signOut(''),
+  'refresh': () => refresh(false),
+  'nav': el => { S.view = el.dataset.view; S.navOpen = false; S.sel.clear(); $('#app').classList.remove('nav-open'); $('#navScrim').classList.remove('show'); renderNav(); renderView(); window.scrollTo({ top: 0 }); },
+  'nav-open': () => { S.navOpen = true; $('#app').classList.add('nav-open'); $('#navScrim').classList.add('show'); },
+  'nav-close': () => { S.navOpen = false; $('#app').classList.remove('nav-open'); $('#navScrim').classList.remove('show'); },
+  'collapse': () => { S.collapsed = !S.collapsed; $('#app').classList.toggle('collapsed', S.collapsed); renderNav(); },
+  'open-access': () => openDrawer({ type: 'access' }),
+  'drawer-close': () => { S.form = {}; closeDrawer(); },
+  // Tasks
+  'task-dept': el => { S.f.taskDept = el.dataset.v; S.sel.clear(); $$('[data-act=task-dept]').forEach(b => b.classList.toggle('on', b === el)); renderRegions(); },
+  'task-status-filter': el => { S.f.taskStatus = el.dataset.v; $$('[data-act=task-status-filter]').forEach(b => b.classList.toggle('on', b === el)); renderRegions(); },
+  'open-task': el => { S.form = {}; openDrawer({ type: 'task', id: el.dataset.id }); },
+  'task-select': el => { const id = el.dataset.id; S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); renderRegions(); },
+  'task-cycle': el => { const t = S.tasks.find(x => x.taskId === el.dataset.id); if (t) setTaskStatus([t.taskId], NEXT_STATUS[t.status]); },
+  'task-set-status': el => setTaskStatus([el.dataset.id], el.dataset.v),
+  'batch-status': el => { const ids = [...S.sel]; S.sel.clear(); setTaskStatus(ids, el.dataset.v); },
+  'batch-clear': () => { S.sel.clear(); renderRegions(); },
+  'new-task': () => { S.form = {}; openDrawer({ type: 'task-form', editing: true }); },
+  'edit-task': el => { S.form = {}; openDrawer({ type: 'task-form', id: el.dataset.id, editing: true }); },
+  // Activity
+  'act-brand': el => { S.f.actBrand = el.dataset.v; $$('[data-act=act-brand]').forEach(b => b.classList.toggle('on', b === el)); renderRegions(); },
+  'logger-type': el => { S.logger.type = el.dataset.v; $$('[data-act=logger-type]').forEach(b => b.classList.toggle('on', b === el)); },
+  // Accounts
+  'open-account': el => { S.form = {}; openDrawer({ type: 'account', id: el.dataset.id }); },
+  'new-account': () => { S.form = {}; openDrawer({ type: 'account-form', editing: true }); },
+  'edit-account': el => { S.form = {}; openDrawer({ type: 'account-form', id: el.dataset.id, editing: true }); },
+  'acct-sort': el => { const k = el.dataset.k; S.f.acctSort = { key: k, dir: S.f.acctSort.key === k ? -S.f.acctSort.dir : (k === 'partnerName' ? 1 : -1) }; renderRegions(); },
+  'acct-stage': el => { S.f.acctStage = S.f.acctStage === el.dataset.v ? '' : el.dataset.v; renderRegions(); },
+  'acct-set-stage': async el => { const res = await mutate('updateAccount', { accountId: el.dataset.id, stage: el.dataset.v }, 'Stage updated'); if (res) { upsert(S.accounts, 'accountId', res.account); renderRegions(); renderDrawer(); } },
+  'export-accounts': () => exportAccountsCsv(),
+  'sku-toggle': el => { const n = el.dataset.name; S.form.skus.has(n) ? S.form.skus.delete(n) : S.form.skus.add(n); el.classList.toggle('on'); const lbl = el.closest('.field').querySelector('.label .muted'); if (lbl) lbl.textContent = `· ${S.form.skus.size} selected`; },
+  // Catalog
+  'sku-brand': el => { S.f.skuBrand = el.dataset.v; $$('[data-act=sku-brand]').forEach(b => b.classList.toggle('on', b === el)); renderRegions(); },
+  'open-sku': el => openDrawer({ type: 'sku', code: el.dataset.code }),
+  // Users
+  'open-user': el => { S.form = {}; openDrawer({ type: 'user', id: el.dataset.id, editing: true }); },
+  'new-user': () => { S.form = {}; openDrawer({ type: 'user-form', editing: true }); },
+  'user-status-toggle': el => { const on = !el.classList.contains('on'); S.form.userStatus = on ? 'Active' : 'Deactivated'; el.classList.toggle('on', on); el.setAttribute('aria-checked', on); const sp = el.parentElement.querySelector('.set-text span'); if (sp) sp.textContent = on ? 'Can sign in and use the CRM' : 'All sessions are blocked immediately'; },
+  // Security
+  'setting-toggle': async el => { const k = el.dataset.k; const next = el.classList.contains('on') ? 'false' : 'true'; await saveSetting(k, next); },
+  'setting-save': async el => { const k = el.dataset.k; await saveSetting(k, $('#set-' + k).value); },
+  'reload-audit': async () => { try { const r = await api.get('getAuditLogs'); S.auditLogs = r.auditLogs; renderRegions(); toast('Audit log reloaded'); } catch (e) { if (!e.silent) toast(e.message, true); } },
+  // Forms
+  'submit-form': el => { const f = document.getElementById(el.dataset.target); if (f) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true })); }
+};
+
+async function saveSetting(key, value) {
+  const res = await mutate('updateSystemSetting', { settingKey: key, settingValue: value }, 'Setting saved & audited');
+  if (!res) return;
+  upsert(S.settings, 'settingKey', res.setting);
+  await refresh(true);
+  renderView();
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const fn = ACTIONS[el.dataset.act]; if (!fn) return;
+  // Inner controls (checkbox / status / links) must not trigger the row's own action
+  e.stopPropagation();
+  e.preventDefault();
+  fn(el, e);
+});
+
+document.addEventListener('input', e => {
+  const k = e.target.dataset.input; if (!k) return;
+  if (k === 'rwf-mask') { const n = parseRwf(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; return; }
+  S.f[k] = e.target.value;
+  renderRegions();
+});
+
+document.addEventListener('change', e => {
+  const k = e.target.dataset.change; if (!k) return;
+  if (k === 'logger-account') { S.logger.accountId = e.target.value; const a = accountById(e.target.value); if (a && ENUMS.activityBrand.includes(a.focusBrand)) { S.logger.brand = a.focusBrand; const b = $('[data-change=logger-brand]'); if (b) b.value = a.focusBrand; } return; }
+  if (k === 'logger-brand') { S.logger.brand = e.target.value; return; }
+  if (k === 'task-form-dept') {
+    const form = e.target.closest('form');
+    const keep = {}; ['title', 'priority', 'dueDate', 'relatedAccountId'].forEach(n => { keep[n] = form.elements[n].value; });
+    S.form.taskDept = e.target.value; renderDrawer();
+    const f2 = $('#taskForm'); Object.entries(keep).forEach(([n, v]) => { if (f2.elements[n]) f2.elements[n].value = v; });
+    return;
+  }
+  if (k === 'user-role-preview') { const d = $('#uf-dept'); if (d) d.innerHTML = `Department: <b>${h(ROLE_DEPARTMENT[e.target.value])}</b>`; return; }
+  S.f[k] = e.target.value;
+  renderRegions();
+});
+
+document.addEventListener('submit', e => {
+  const form = e.target; const kind = form.dataset.form; if (!kind) return;
+  e.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  if (kind === 'logger') return postActivity(form, S.logger.accountId, S.logger.brand, S.logger.type);
+  if (kind === 'acct-note') return postActivity(form, form.dataset.id, form.elements.brand.value, form.elements.type.value);
+  if (kind === 'task') return submitTaskForm(form);
+  if (kind === 'account') return submitAccountForm(form);
+  if (kind === 'user') return submitUserForm(form);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (S.drawer) { S.form = {}; closeDrawer(); }
+    else if (S.navOpen) ACTIONS['nav-close']();
+  }
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.closest('form.logger')) e.target.closest('form').requestSubmit();
+});
+
+/* Idle timeout, token expiry & background sync */
+['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev => document.addEventListener(ev, () => { S.lastActivity = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (!S.session || !S.user) return;
+  const mins = Number(S.publicSettings.session_timeout_mins || 480);
+  if (Date.now() - S.lastActivity > mins * 60000) return signOut('You were signed out after ' + mins + ' minutes of inactivity.');
+  if (S.session.mode === 'google' && S.session.exp * 1000 < Date.now()) return signOut('Your Google session expired. Please sign in again.');
+}, 30000);
+setInterval(() => { if (S.user && document.visibilityState === 'visible' && !S.busy && !S.drawer) refresh(true); }, CONFIG.POLL_SECONDS * 1000);
+setInterval(() => { const sl = $('#syncLabel'); if (sl && S.lastSync) sl.innerHTML = `<span class="dot-live"></span>Synced ${h(timeAgo(new Date(S.lastSync).toISOString()))}`; }, 30000);
+window.addEventListener('resize', () => { if (window.innerWidth >= 1024 && S.navOpen) ACTIONS['nav-close'](); });
+
+boot();
+</script>
+</body>
+</html>
